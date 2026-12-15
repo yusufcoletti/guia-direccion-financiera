@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Dirección Financiera</title>
+<meta name="claude:search" content="Guía interactiva para estudiar el segundo parcial de Dirección Financiera: riesgo y CAPM, coste de capital, Modigliani-Miller, CMPC y valor actual ajustado. Incluye teoría por temas, ejercicios completos guiados con la teoría de cada apartado, formulario para memorizar, calculadoras, ejercicios con números aleatorios corregidos paso a paso, banco de test con penalización, verdadero o falso y flashcards. Fondo azul hielo con acentos rosa, al estilo de una app de estudio o un cuaderno de repaso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar1">
+   <div class="brand">Dirección Financiera · <b>2.º parcial</b></div>
+   <div class="mini"><span>Teoría <strong id="mTeo">0 %</strong></span><span>Test <strong id="mTest">–</strong></span><span id="mDays"></span></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Secciones">
+   <a href="#inicio">Inicio</a><a href="#tema5">Tema 5</a><a href="#tema6">Tema 6</a><a href="#tema7">Tema 7</a><a href="#tema8">Tema 8</a><a href="#flujos">Flujos y método</a><a href="#ejercicios">Ejercicios completos</a><a href="#formulario">Formulario</a><a href="#calculadoras">Calculadoras</a><a href="#practica">Práctica</a><a href="#test">Test</a><a href="#flashcards">Flashcards</a><a href="#examen">Errores y examen</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ================= INICIO ================= -->
+<section class="page" id="p-inicio">
+ <div class="hero" style="margin-top:-28px">
+  <div class="wrap heroGrid">
+   <div>
+    <h1>Segundo parcial: temas 5 a 8</h1>
+    <p class="lead">Teoría completa de las diapositivas oficiales, test con la penalización real, ejercicios que se corrigen solos y calculadoras para comprobar tus problemas.</p>
+    <div class="count"><span class="n" id="cdN">–</span><span class="u" id="cdU">días para el examen</span></div>
+    <p class="small" style="color:#a3c9d6">Martes 15 de diciembre de 2026, según repasaYA. Confírmalo con el profesor.</p>
+    <div class="row" style="margin-top:16px"><a class="btn" id="goNext" href="#tema5">Seguir estudiando</a><a class="btn ghost" href="#test" data-mode="sim">Hacer un simulacro de test</a></div>
+   </div>
+   <div class="board" id="board" aria-label="Tu progreso por tema"></div>
+  </div>
+ </div>
+ <div class="wrap stack-y" style="margin-top:28px">
+  <div class="g2">
+   <div class="card">
+    <h3>Cómo es el examen</h3>
+    <p class="muted small">Deducido del primer parcial (10 de noviembre de 2026).</p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Parte</th><th>Formato</th><th>Qué suele caer</th></tr></thead><tbody>
+     <tr><td>Test · 5 puntos</td><td>5 preguntas de 1 punto; cada fallo resta 0,25</td><td>«Indique la falsa / la correcta» con opciones casi iguales: cambia una palabra (mayor/menor, fija/reequilibrada, D/E o D/V)</td></tr>
+     <tr><td>Práctico · 5 puntos</td><td>Un caso con varios apartados</td><td>Lo más probable: proyecto con financiación por VAA o CMPC (problemas 59–65). Alternativa: carteras y CAPM (29, 34, 42, 47)</td></tr>
+    </tbody></table></div>
+    <p>El práctico encadena temas: flujos del tema 4, tasa de los temas 5 y 6 (CAPM, Gordon, desapalancar) y VAA o CMPC del tema 8.</p>
+   </div>
+   <div class="card">
+    <h3>Plan hasta el martes</h3>
+    <p class="muted small">Marca cada bloque al terminarlo; se guarda en este navegador.</p>
+    <div id="plan"></div>
+   </div>
+  </div>
+  <div class="grid" id="tools"></div>
+ </div>
+</section>
+
+<!-- ================= TEMA 5 ================= -->
+<section class="page" id="p-tema5"><div class="wrap">
+ <div class="pagehead"><h2>Tema 5. Riesgo, rentabilidad y coste de oportunidad del capital</h2><div class="k"><small id="pr-t5">0 de 0 apartados</small><div class="meter"><i id="bar-t5"></i></div></div></div>
+ <p class="lead">El mercado solo paga por el riesgo sistemático, que se mide con la beta. Todo el tema sale de dos ideas: la varianza de una cartera y la SML.</p>
+
+ <article class="sec" data-id="t5-1"><h3>5.1 Riesgo y rentabilidad: la evidencia histórica</h3>
+  <p>A mayor riesgo, mayor rentabilidad exigida. En 75 años de mercado estadounidense (Brealey, Myers y Allen) la ordenación se cumple siempre:</p>
+  <div class="tbl"><table><thead><tr><th>Cartera</th><th class="n">Nominal</th><th class="n">Real</th><th class="n">Prima de riesgo</th></tr></thead><tbody>
+   <tr><td>Letras del Tesoro</td><td class="n">3,9 %</td><td class="n">0,8 %</td><td class="n">0,0 %</td></tr>
+   <tr><td>Obligaciones del Estado</td><td class="n">5,7 %</td><td class="n">2,6 %</td><td class="n">1,8 %</td></tr>
+   <tr><td>Obligaciones de empresa</td><td class="n">6,0 %</td><td class="n">2,9 %</td><td class="n">2,1 %</td></tr>
+   <tr><td>Acciones (S&amp;P 500)</td><td class="n">13,0 %</td><td class="n">9,9 %</td><td class="n">9,1 %</td></tr>
+   <tr><td>Acciones de pymes</td><td class="n">17,3 %</td><td class="n">14,2 %</td><td class="n">13,4 %</td></tr>
+  </tbody></table></div>
+  <p class="small muted">Inflación media del periodo: 3,1 %. La prima de riesgo se mide sobre las letras.</p>
+  <p><b>Riesgo</b> es la variabilidad de la rentabilidad respecto a la esperada. Se mide con la desviación típica σ(R).</p>
+ </article>
+
+ <article class="sec" data-id="t5-2"><h3>5.2 Tipos de riesgo y diversificación</h3>
+  <ul>
+   <li><b>Riesgo específico, único o diversificable:</b> variabilidad por factores propios de la empresa. Se elimina diversificando.</li>
+   <li><b>Riesgo sistemático o de mercado:</b> depende de los movimientos de toda la economía. No se elimina diversificando y es el único que el mercado remunera.</li>
+   <li><b>Diversificar</b> es combinar activos para que sus riesgos se compensen y la rentabilidad sea más estable. Funciona incluso con activos positivamente correlacionados, siempre que ρ &lt; 1 y haya suficientes títulos.</li>
+  </ul>
+  <p>Al añadir títulos, σ de la cartera baja rápido al principio y se estabiliza: lo que queda es el riesgo de mercado.</p>
+ </article>
+
+ <article class="sec" data-id="t5-3"><h3>5.3 Cartera de dos títulos</h3>
+  <div class="tx">E(R_P)=x_A\,E(R_A)+x_B\,E(R_B)</div>
+  <div class="tx">\sigma^2(R_P)=x_A^2\sigma_A^2+x_B^2\sigma_B^2+2x_Ax_B\,Cov(R_A,R_B),\qquad Cov(R_A,R_B)=\rho_{AB}\,\sigma_A\sigma_B</div>
+  <div class="ex"><b>Ejemplo de las diapositivas: Coca-Cola y Reebok</b>
+   65 % en Coca-Cola (E = 10 %, σ = 31,5 %) y 35 % en Reebok (E = 20 %, σ = 58,5 %), con ρ = 0,2.
+   <ol class="steps"><li>E = 0,65·10 + 0,35·20 = 6,5 + 7 = <b>13,5 %</b>.</li>
+   <li>σ² = 0,65²·31,5² + 0,35²·58,5² + 2·0,65·0,35·0,2·31,5·58,5 = 1.006,1.</li>
+   <li>σ = √1.006,1 = <b>31,72 %</b>, muy por debajo de la media ponderada (41 %).</li></ol>
+  </div>
+  <p class="small muted">Trabaja con todo en % (varianzas en %²) o todo en tanto por uno, pero no mezcles.</p>
+ </article>
+
+ <article class="sec" data-id="t5-4"><h3>5.4 Cartera de N títulos y ley de la covarianza media</h3>
+  <div class="tx">\sigma^2(R_P)=\sum_i x_i^2\sigma_i^2+2\sum_{i\lt j}x_ix_j\,\rho_{ij}\sigma_i\sigma_j</div>
+  <p>Hay N varianzas (la diagonal de la matriz) y N(N − 1)/2 covarianzas distintas. Con N títulos de igual peso (1/N), varianza media VM y covarianza media CM:</p>
+  <div class="tx">\sigma^2(R_P)=\frac{VM}{N}+CM\left(1-\frac{1}{N}\right)\xrightarrow{\;N\to\infty\;}CM</div>
+  <p>Al diversificar mucho, la varianza de la cartera tiende a la covarianza media: el riesgo que queda es el sistemático, porque los títulos siempre tienden a moverse juntos ante ciertos acontecimientos.</p>
+  <div class="ex"><b>Ejemplo: 100 acciones iguales</b> σ = 50 % (VM = 0,25) y ρ = 0,3 entre todas, así que CM = 0,3·0,25 = 0,075. σ² = 0,25/100 + 0,075·0,99 = 0,07675 y σ = 27,7 %. Con N infinito, σ = √0,075 = 27,4 %.</div>
+ </article>
+
+ <article class="sec" data-id="t5-5"><h3>5.5 Beta y contribución al riesgo</h3>
+  <p>En una cartera bien diversificada, lo que aporta cada título es su riesgo de mercado (la beta) por su peso. La beta sale de la regresión del título contra el mercado:</p>
+  <div class="tx">R_{it}=a_i+\beta_iR_{Mt}+e_{it}\qquad \beta_i=\frac{Cov(R_i,R_M)}{\sigma^2(R_M)}</div>
+  <div class="tbl"><table><thead><tr><th>Beta</th><th>Tipo de título</th></tr></thead><tbody>
+   <tr><td>β &gt; 1</td><td>Agresivo: amplifica los movimientos del mercado</td></tr>
+   <tr><td>0 &lt; β &lt; 1</td><td>Defensivo: misma dirección, menos intensidad</td></tr>
+   <tr><td>β = 1</td><td>Normal: se mueve como el mercado</td></tr>
+   <tr><td>β = 0</td><td>Sin riesgo sistemático</td></tr>
+   <tr><td>β &lt; 0</td><td>Se mueve al revés: los únicos que reducen el riesgo sistemático de la cartera</td></tr>
+  </tbody></table></div>
+  <p><b>Contribución al riesgo</b> de cada título = xi·βi, con la beta medida respecto a la cartera (βi = Cov(Ri, RP)/σ²P). Las contribuciones suman 1, y la beta de una cartera es la media ponderada: βP = Σ xi·βi.</p>
+  <div class="ex"><b>Coca-Cola y Reebok otra vez</b> Cov(Coca-Cola, cartera) = 0,65·31,5² + 0,35·0,2·31,5·58,5 = 774, así que β = 774/1.006,1 = 0,77 y su contribución es 0,65·0,77 = 0,5. Reebok: Cov = 1.437,3, β = 1,43 y contribución 0,35·1,43 = 0,5. Cada uno aporta la mitad del riesgo aunque Reebok pese mucho menos.</div>
+ </article>
+
+ <article class="sec" data-id="t5-6"><h3>5.6 Markowitz: carteras eficientes y mínimo riesgo</h3>
+  <ul>
+   <li>Combinar acciones baja la σ por debajo de la media ponderada gracias a que ρ &lt; 1.</li>
+   <li>El inversor racional quiere moverse hacia arriba y a la izquierda: más rentabilidad con menos riesgo.</li>
+   <li><b>Cartera eficiente:</b> no hay otra con más rentabilidad para su riesgo ni con menos riesgo para su rentabilidad. El conjunto es la <b>frontera eficiente</b>; cuál elegir depende de la actitud ante el riesgo de cada inversor.</li>
+  </ul>
+  <div class="ex"><b>Ejemplo de las diapositivas</b> ABC (σ 28 %, E 15 %) al 60 % y Big (σ 42 %, E 21 %) al 40 %, ρ = 0,4: media ponderada de σ 33,6 %, pero la cartera tiene σ = 28,1 % y E = 17,4 %. Si se mezcla al 50 % con New Corp (σ 30 %, E 19 %, ρ = 0,3): σ = 23,43 % y E = 18,2 %. Más rentabilidad y menos riesgo a la vez: eso es diversificar.</div>
+  <p><b>Cartera de mínimo riesgo</b> (derivando σ²P respecto a xA e igualando a 0):</p>
+  <div class="tx">x_A^{*}=\frac{\sigma_B^2-\rho_{AB}\sigma_A\sigma_B}{\sigma_A^2+\sigma_B^2-2\rho_{AB}\sigma_A\sigma_B}\qquad x_B^{*}=1-x_A^{*}</div>
+  <div class="ex"><b>Problema 27</b> A: E = 5,75 %, σ = 6 %; B: E = 7 %, σ = 8 %; ρ = 0,4. xA* = (64 − 19,2)/(36 + 64 − 38,4) = 72,73 % y xB* = 27,27 %. E = 6,09 % y σ = 5,61 %.</div>
+  <p>Una cartera que no está en la frontera (por ejemplo, la inicial del problema 32: E 11,85 %, σ 4,73 %) es ineficiente si existe otra con más rentabilidad y menos riesgo (la de mínimo riesgo: E 12,32 %, σ 4,59 %).</p>
+ </article>
+
+ <article class="sec" data-id="t5-7"><h3>5.7 Carteras mixtas y línea del mercado de capitales (CML)</h3>
+  <p>Cartera P = activo libre de riesgo (proporción x1, rentabilidad rf, σ = 0, covarianza 0) + cartera con riesgo S (proporción x2), con x1 + x2 = 1.</p>
+  <div class="tx">E(R_P)=x_1r_f+x_2E(R_S)\qquad \sigma(R_P)=x_2\,\sigma(R_S)\qquad E(R_P)=r_f+\frac{E(R_S)-r_f}{\sigma(R_S)}\,\sigma(R_P)</div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Caso</th><th>x1</th><th>x2</th><th>Rentabilidad</th><th>Riesgo</th></tr></thead><tbody>
+   <tr><td>Todo en el activo libre</td><td>1</td><td>0</td><td>rf</td><td>0</td></tr>
+   <tr><td>Mitad y mitad (prestas a rf)</td><td>0,5</td><td>0,5</td><td>0,5·rf + 0,5·E(RS)</td><td>0,5·σS</td></tr>
+   <tr><td>Todo en S</td><td>0</td><td>1</td><td>E(RS)</td><td>σS</td></tr>
+   <tr><td>Pides prestado el 100 % a rf</td><td>−1</td><td>2</td><td>−rf + 2·E(RS)</td><td>2·σS</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li>Si S es la cartera de mercado M, la recta es la <b>CML</b>: las combinaciones de rf y M son las más eficientes. Prestar o endeudarse a rf permite salir de la frontera de Markowitz.</li>
+   <li>Endeudarse a rf para invertir en M no es asumir «solo el riesgo de mercado»: se asume más (xM &gt; 1).</li>
+   <li>Endeudarse a rf para invertir en algo que rinde menos que rf baja la rentabilidad y multiplica el riesgo.</li>
+  </ul>
+  <div class="ex"><b>Problema 26</b> Cartera 50/50 en obligaciones (E 8 %, σ 6 %) y acciones (E 12 %, σ 10 %), ρ = 0,2: E = 10 % y σ = 6,32 %. Con letras al 5 % y el mismo riesgo: x2 = 6,32/10 = 63,2 % y E = 0,368·5 + 0,632·12 = 9,4 %. No interesa cambiar.</div>
+ </article>
+
+ <article class="sec" data-id="t5-8"><h3>5.8 El CAPM y la línea del mercado de valores (SML)</h3>
+  <p>No hay relación consistente entre riesgo total y rentabilidad; sí entre riesgo de mercado (beta) y rentabilidad. En equilibrio:</p>
+  <div class="tx">r_i=r_f+\beta_i\,(R_M-r_f)\qquad\text{prima del título}=\beta_i\times\text{prima de mercado}</div>
+  <ul>
+   <li><b>Valorar títulos:</b> si ofrece más de lo que exige su beta (por encima de la SML) está <b>infravalorado</b>: comprar. Si ofrece menos (por debajo), <b>sobrevalorado</b>: su precio es demasiado alto.</li>
+   <li><b>Decidir inversiones:</b> se acepta el proyecto si su TIR supera la rentabilidad exigida por su beta (encima de la SML), es decir, si su VAN a esa tasa es positivo.</li>
+  </ul>
+  <div class="ex"><b>Sacar la SML con dos títulos en equilibrio</b> A: β = 0,5, r = 7 %; B: β = 1,5, r = 15 %.
+   <ol class="steps"><li>Prima de mercado = (15 − 7)/(1,5 − 0,5) = 8 %.</li><li>rf = 7 − 0,5·8 = 3 %; E(RM) = 3 + 8 = 11 %.</li><li>Un título con β = 1,2 que ofrece el 13 % exige 3 + 1,2·8 = 12,6 %: infravalorado.</li></ol>
+  </div>
+ </article>
+
+ <article class="sec" data-id="t5-9"><h3>5.9 Limitaciones del CAPM y alternativas</h3>
+  <ul>
+   <li><b>Empíricas:</b> la rentabilidad crece con la beta, pero más despacio de lo que predice el modelo. El tamaño de la empresa y el ratio valor de mercado/contable también parecen influir.</li>
+   <li><b>De hipótesis:</b> no existe un activo totalmente libre de riesgo (queda la inflación) y no se presta y pide prestado al mismo tipo.</li>
+   <li><b>CAPM de consumo:</b> el riesgo se mide por la sensibilidad al consumo de los inversores (beta de consumo), no a la riqueza (cartera de mercado).</li>
+   <li><b>APT (valoración por arbitraje):</b> la rentabilidad depende de factores macroeconómicos y de ruido específico. El ruido se diversifica; la prima depende de la prima de cada factor y de la sensibilidad a cada uno.</li>
+  </ul>
+  <div class="tx">R=a+b_1r_{f1}+b_2r_{f2}+\dots+\text{ruido}\qquad r-r_f=b_1(r_{f1}-r_f)+b_2(r_{f2}-r_f)+\dots</div>
+ </article>
+ <div class="sec"><h3>Comprueba el tema 5</h3><div class="quiz" data-tema="t5"></div></div>
+</div></section>
+
+<!-- ================= TEMA 6 ================= -->
+<section class="page" id="p-tema6"><div class="wrap">
+ <div class="pagehead"><h2>Tema 6. Presupuesto de capital y riesgo</h2><div class="k"><small id="pr-t6">0 de 0 apartados</small><div class="meter"><i id="bar-t6"></i></div></div></div>
+ <p class="lead">La tasa de un proyecto depende de su riesgo económico (rA, βA), no de cómo se financie la empresa. El riesgo específico se corrige en los flujos, nunca en la tasa.</p>
+
+ <article class="sec" data-id="t6-1"><h3>6.1 Cálculo de betas</h3>
+  <div class="tx">\beta_i=\frac{Cov(R_i,R_M)}{\sigma^2(R_M)}=\frac{\Delta R_i}{\Delta R_M}</div>
+  <p>Se estima por regresión de las rentabilidades del título sobre las del mercado. La beta de una cartera es la media ponderada de las betas por su valor de mercado.</p>
+ </article>
+
+ <article class="sec" data-id="t6-2"><h3>6.2 Estructura de capital y coste de capital</h3>
+  <p><b>Solo fondos propios:</b> el valor, el riesgo y la rentabilidad del negocio son los de las acciones.</p>
+  <div class="tx">r_A=r_E=r_f+\beta_E\,(R_M-r_f)</div>
+  <p><b>Con deuda:</b> el negocio es una cartera de deuda y acciones, siempre a valor de mercado.</p>
+  <div class="tx">r_A=\frac{D}{V}\,r_D+\frac{E}{V}\,r_E\qquad \beta_A=\frac{D}{V}\,\beta_D+\frac{E}{V}\,\beta_E</div>
+  <p>Si sube la deuda y los activos no cambian:</p>
+  <ul><li><b>rA y βA no cambian:</b> el riesgo económico es el mismo.</li><li><b>rD sube:</b> los obligacionistas corren más riesgo.</li><li><b>rE sube:</b> los accionistas también.</li></ul>
+  <div class="ex"><b>Ejemplo de las diapositivas</b> Antes: D = 40 (rD 8 %, βD 0,2) y E = 60 (rE 15 %, βE 1,2). rA = 0,4·8 + 0,6·15 = 12,2 % y βA = 0,08 + 0,72 = 0,8.
+   Se emiten 10 de capital para amortizar deuda: D = 30 (rD 7,3 %, βD 0,1), E = 70.
+   <ol class="steps"><li>rA sigue en 12,2 %: 12,2 = 0,3·7,3 + 0,7·rE, así que rE = 14,3 %.</li><li>βA sigue en 0,8: 0,8 = 0,3·0,1 + 0,7·βE, así que βE = 1,1.</li></ol>
+  </div>
+ </article>
+
+ <article class="sec" data-id="t6-3"><h3>6.3 Apalancar y desapalancar betas</h3>
+  <div class="tx">r_E=r_A+\frac{D}{E}\,(r_A-r_D)\qquad \beta_E=\beta_A+\frac{D}{E}\,(\beta_A-\beta_D)</div>
+  <div class="tx">\text{Si }\beta_D=0:\quad \beta_E=\beta_A\left(1+\frac DE\right)\quad\Longleftrightarrow\quad \beta_A=\frac{\beta_E}{1+D/E}</div>
+  <div class="warn">Para ponderar (rA, βA) los pesos son sobre V: D/V y E/V. Para apalancar con MM II el ratio es D/E. Es el error más común del práctico.</div>
+  <div class="ex"><b>Problema 47: beta de empresas comparables</b> βE del sector 1,6 con D/E = 0,4; la empresa mantendrá D/E = 0,3; rf = 5 %, prima de mercado 10 %, βD = 0.
+   <ol class="steps"><li>Desapalancar: βA = 1,6/1,4 = 1,1429, así que rA = 5 + 1,1429·10 = 16,43 % (tasa del proyecto).</li><li>Reapalancar: βE = 1,1429·1,3 = 1,4857, así que rE = 5 + 14,86 = 19,86 %.</li></ol>
+  </div>
+  <div class="ex"><b>Problema 44: cambio de estructura</b> V = 300 (D = 150, E = 150), rA = 22 %, RM = 16 %, rf = 4 %. Se cambian 15 de fondos propios por deuda y βD sube de 0,3 a 0,4.
+   <ol class="steps"><li>rA no cambia: 22 %.</li><li>r′D = 4 + 0,4·12 = 8,8 %.</li><li>r′E = 22 + (165/135)·(22 − 8,8) = 38,13 %.</li></ol>
+  </div>
+ </article>
+
+ <article class="sec" data-id="t6-4"><h3>6.4 CMPC frente a CAPM: proyectos que no son de riesgo medio</h3>
+  <ul>
+   <li>Según el CAPM, a más riesgo del proyecto, más rentabilidad exigida. Según el coste de capital de la empresa, la exigencia es la misma para todos.</li>
+   <li>Usar el coste de capital para todo lleva a <b>aceptar proyectos arriesgados malos y rechazar proyectos seguros buenos</b>.</li>
+   <li>Proyectos de riesgo medio: coste de capital de la empresa. Proyectos de activos negociados: su beta y el CAPM. Sin beta: ver situación B.</li>
+  </ul>
+ </article>
+
+ <article class="sec" data-id="t6-5"><h3>6.5 Situación A: riesgo específico del proyecto</h3>
+  <p>Consejo práctico: primero, nunca añadir primas de riesgo subjetivas a la tasa; los riesgos específicos son diversificables. Segundo, estimar bien los flujos incluyendo esos riesgos con sus probabilidades.</p>
+  <p>Ejemplos: un fármaco que puede no obtener la licencia, inversiones en países con riesgo político, proyectos turísticos expuestos a riesgos medioambientales.</p>
+  <div class="ex"><b>Caso de la farmacéutica</b> Proyecto de riesgo medio (rA = 10 %). Flujos en t = 1: 1.200.000 (23,75 %), 1.000.000 (47,5 %), 800.000 (23,75 %) y 0 si no se autoriza (5 %).
+   <ol class="steps"><li>E(C1) = 950.000. No se toca la tasa.</li><li>VA = 950.000/1,10 = <b>863.636,36</b>.</li></ol>
+  </div>
+  <ol><li>¿El riesgo es sistemático o específico?</li><li>Si es específico: flujos con probabilidades, sin primas subjetivas.</li><li>Si es sistemático: una rA ajustada a la nueva βA del proyecto (tema 8).</li></ol>
+ </article>
+
+ <article class="sec" data-id="t6-6"><h3>6.6 Situación B: no hay beta (empresa que no cotiza)</h3>
+  <ul>
+   <li><b>Movimientos cíclicos:</b> regresiones de beneficios contables, ingresos o flujos de caja contra índices económicos o bursátiles (betas contables o del flujo de caja). Empresas con betas contables altas deberían tener betas de acciones altas.</li>
+   <li><b>Apalancamiento operativo:</b> el riesgo del BAIT depende de la variabilidad de los ingresos y de los costes fijos.</li>
+  </ul>
+  <div class="tx">\beta_{activos}=\beta_{ingresos}\left(1+\frac{VA(\text{costes fijos})}{VA(\text{activos})}\right)\qquad \beta_E=\beta_A+\frac DE(\beta_A-\beta_D)</div>
+  <p class="small muted">Se deduce de VA(ingresos) = VA(costes fijos) + VA(costes variables) + VA(activos), con β de los costes fijos = 0 y β de los costes variables = β de los ingresos.</p>
+ </article>
+
+ <article class="sec" data-id="t6-7"><h3>6.7 Proyectos con fase piloto: una sola tasa no sirve</h3>
+  <div class="ex"><b>Caso de las diapositivas</b> Piloto de 12 meses que cuesta 125.000, con un 50 % de éxito. Si funciona, en t = 1 se construye una planta de 1.000.000 que genera 250.000 a perpetuidad. Tasa de alto riesgo 25 %; coste de capital de riesgo medio 10 %.
+   <ol class="steps"><li>Mal hecho, todo al 25 %: VAN = −125.000 − 500.000/1,25 + (125.000/0,25)/1,25 = −125.000.</li><li>Bien hecho: en t = 1, si sale bien, la planta ya es de riesgo medio y vale −1.000.000 + 250.000/0,10 = 1.500.000.</li><li>VAN = −125.000 + 0,5·1.500.000/1,25 = <b>475.000</b>.</li></ol>
+  </div>
+ </article>
+
+ <article class="sec" data-id="t6-8"><h3>6.8 Equivalentes ciertos</h3>
+  <div class="tx">\frac{C_t}{(1+r)^t}=\frac{EC_t}{(1+r_f)^t}\quad\Longrightarrow\quad EC_t=C_t\left(\frac{1+r_f}{1+r}\right)^t</div>
+  <p>Dos formas de valorar un flujo arriesgado: descontarlo a la tasa ajustada (riesgo y tiempo a la vez), o convertirlo en su equivalente cierto (riesgo) y descontarlo a rf (tiempo).</p>
+  <div class="ex"><b>Ejemplo</b> Flujos de 100 durante 3 años, rf = 6 %, prima 8 %, β = 0,75, así que r = 12 %. VA = 89,3 + 79,7 + 71,2 = 240,2.
+   <div class="tbl"><table><thead><tr><th>Año</th><th class="n">Flujo</th><th class="n">EC</th><th class="n">Deducción por riesgo</th></tr></thead><tbody>
+    <tr><td>1</td><td class="n">100</td><td class="n">94,6</td><td class="n">5,4</td></tr><tr><td>2</td><td class="n">100</td><td class="n">89,6</td><td class="n">10,4</td></tr><tr><td>3</td><td class="n">100</td><td class="n">84,8</td><td class="n">15,2</td></tr>
+   </tbody></table></div>
+   Los EC descontados al 6 % dan el mismo 240,2.
+  </div>
+  <p>La deducción por riesgo crece con el tiempo: una sola tasa supone una beta constante y un riesgo que se acumula a ritmo constante, así que los flujos lejanos se consideran más arriesgados.</p>
+ </article>
+ <div class="sec"><h3>Comprueba el tema 6</h3><div class="quiz" data-tema="t6"></div></div>
+</div></section>
+
+<!-- ================= TEMA 7 ================= -->
+<section class="page" id="p-tema7"><div class="wrap">
+ <div class="pagehead"><h2>Tema 7. Política de endeudamiento</h2><div class="k"><small id="pr-t7">0 de 0 apartados</small><div class="meter"><i id="bar-t7"></i></div></div></div>
+ <p class="lead">Sin impuestos la deuda no cambia el valor (MM I) y solo reparte riesgo: rE sube con D/E (MM II). Con impuestos aparece el ahorro fiscal, y con la insolvencia, el óptimo.</p>
+
+ <article class="sec" data-id="t7-1"><h3>7.1 El planteamiento</h3>
+  <p>El objetivo es maximizar el valor de mercado de la empresa (V). Fijadas la inversión y los dividendos, la pregunta es si la política de endeudamiento crea valor.</p>
+  <ul><li>Empresa U (sin deuda): VU = EU. Todo el flujo operativo es del accionista.</li><li>Empresa L (con deuda): VL = DL + EL. El flujo se reparte entre obligacionistas y accionistas.</li></ul>
+ </article>
+
+ <article class="sec" data-id="t7-2"><h3>7.2 Proposición I de Modigliani y Miller (sin impuestos)</h3>
+  <p>En mercados de capitales perfectos, la estructura de capital es irrelevante para el valor de la empresa: <b>VL = VU</b>.</p>
+  <ol>
+   <li><b>Inversor conservador:</b> compra el 1 % de las acciones de U y cobra el 1 % del beneficio. Obtiene lo mismo comprando el 1 % de la deuda y el 1 % de las acciones de L. Mismo resultado, mismo coste: 0,01·VU = 0,01·VL.</li>
+   <li><b>Inversor arriesgado:</b> compra el 1 % de las acciones de L y cobra 0,01·(beneficio − intereses). Lo replica comprando el 1 % de U y endeudándose él mismo por 0,01·DL. Mismo coste: VL − DL = VU − DL.</li>
+  </ol>
+  <p>La empresa no hace nada que el accionista no pueda hacer por sí mismo, siempre que pueda prestar y endeudarse en las mismas condiciones. El valor depende solo de los flujos operativos, y las decisiones de inversión y financiación se pueden analizar por separado:</p>
+  <div class="tx">V=\frac{RO}{r_A}\qquad r_A\ \text{constante}\Rightarrow V\ \text{constante}</div>
+ </article>
+
+ <article class="sec" data-id="t7-3"><h3>7.3 Apalancamiento y rentabilidad: un ejemplo</h3>
+  <p>Empresa sin deuda de 1.000.000 (100.000 acciones a 10). El director financiero emite 500.000 de deuda al 10 % y recompra 50.000 acciones. V sigue siendo 1.000.000; E pasa a 500.000 (50.000 acciones a 10) y los accionistas han recibido 500.000 en efectivo: nadie se enriquece ni se empobrece.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Resultado operativo</th><th class="n">Sin deuda: BPA</th><th class="n">Sin deuda: rE</th><th class="n">Con deuda: BPA</th><th class="n">Con deuda: rE</th></tr></thead><tbody>
+   <tr><td>50.000</td><td class="n">0,50</td><td class="n">5 %</td><td class="n">0,00</td><td class="n">0 %</td></tr>
+   <tr><td>100.000</td><td class="n">1,00</td><td class="n">10 %</td><td class="n">1,00</td><td class="n">10 %</td></tr>
+   <tr><td>150.000</td><td class="n">1,50</td><td class="n">15 %</td><td class="n">2,00</td><td class="n">20 %</td></tr>
+   <tr><td>200.000</td><td class="n">2,00</td><td class="n">20 %</td><td class="n">3,00</td><td class="n">30 %</td></tr>
+  </tbody></table></div>
+  <p class="small muted">Resultados operativos ilustrativos. Con deuda, el beneficio del accionista es el resultado menos 50.000 de intereses, repartido entre 50.000 acciones.</p>
+  <p>La deuda no cambia el resultado operativo (riesgo operativo constante), pero amplifica las subidas y bajadas del BPA (riesgo financiero). Sube rE esperado y también el riesgo, y ambos efectos se anulan: el precio de la acción no cambia. El inversor puede replicar el endeudamiento (pone 10, pide 10 prestados y compra 2 acciones) o deshacerlo (compra 1 acción y presta 10).</p>
+ </article>
+
+ <article class="sec" data-id="t7-4"><h3>7.4 Proposición II de Modigliani y Miller</h3>
+  <p>Partiendo de rA = (D/V)·rD + (E/V)·rE y despejando rE:</p>
+  <div class="tx">r_E=r_A+\frac{D}{E}\,(r_A-r_D)</div>
+  <ul>
+   <li>rE crece proporcionalmente al ratio <b>D/E</b>, con pendiente igual al diferencial <b>rA − rD</b>: es rA más una prima por riesgo financiero.</li>
+   <li>El cambio de pesos (D/V, E/V) se compensa exactamente con el aumento de rE, así que rA (y V) no cambian. Sin impuestos, el coste de capital es constante e igual a rA.</li>
+   <li>I y II juntas: el accionista exige más porque soporta más riesgo, el aumento de rentabilidad compensa exactamente el riesgo y el precio de la acción no varía.</li>
+   <li>Si rA &lt; rD, la pendiente es negativa y rE baja al endeudarse (problema 50).</li>
+  </ul>
+  <div class="ex"><b>Ejemplo</b> rA = 8 %, rD = 9 %, D/V = 30 %: D/E = 0,4286 y rE = 8 + 0,4286·(8 − 9) = 7,57 %.</div>
+ </article>
+
+ <article class="sec" data-id="t7-5"><h3>7.5 La posición tradicional</h3>
+  <ul>
+   <li>rD permanece constante para niveles bajos de endeudamiento y crece a partir de cierto nivel.</li>
+   <li>rE crece con L = D/E, pero al principio más despacio que en MM (el accionista apenas percibe el riesgo) y, a partir de cierto nivel, más que proporcionalmente.</li>
+   <li>Conclusión: el coste de capital rA baja al principio y sube después. Existe una <b>estructura financiera óptima L*</b> que minimiza rA y maximiza V. No se cumple MM I.</li>
+  </ul>
+ </article>
+
+ <article class="sec" data-id="t7-6"><h3>7.6 Impuestos: el ahorro fiscal de la deuda</h3>
+  <div class="tx">AF_{anual}=T_c\,r_D\,D\qquad VA(AF)=\frac{T_c\,r_D\,D}{r_D}=T_c\,D\qquad V_L=V_U+T_c\,D</div>
+  <div class="ex"><b>Ejemplo de las diapositivas</b> D = 1.000 al 8 % y Tc = 35 %. Ahorro fiscal anual = 0,35·0,08·1.000 = 28 (el impuesto baja de 350 a 322). VA con deuda permanente = 0,35·1.000 = 350.</div>
+  <ul><li>El VA de los ahorros fiscales es un activo de la empresa: más deuda, más valor.</li><li>Con impuestos, el CMPC = rD(1 − Tc)·D/V + rE·E/V baja al aumentar la deuda.</li><li>Aun así nadie se financia al 100 % con deuda: aparecen los costes de insolvencia.</li></ul>
+ </article>
+
+ <article class="sec" data-id="t7-7"><h3>7.7 Costes de insolvencia y teoría del equilibrio</h3>
+  <ul>
+   <li><b>Directos:</b> legales y administrativos.</li>
+   <li><b>Indirectos:</b> vender activos por debajo de su valor, financiación difícil, acreedores que intervienen en la gestión, renunciar a proyectos rentables.</li>
+   <li>Dependen de la probabilidad de insolvencia y de la magnitud de los costes.</li>
+  </ul>
+  <div class="tx">V=V_U+VA(AF)-VA(\text{costes de insolvencia})</div>
+  <p><b>Óptimo:</b> endeudarse hasta que el ahorro fiscal adicional se compense exactamente con el aumento del VA de los costes de insolvencia.</p>
+ </article>
+
+ <article class="sec" data-id="t7-8"><h3>7.8 Insolvencia sin quiebra: los juegos del accionista</h3>
+  <p>El capital de una empresa endeudada es una opción de compra sobre sus activos: <b>E = máx(V − D; 0)</b>. Cerca de la insolvencia, al accionista le interesan decisiones que destruyen valor:</p>
+  <ol>
+   <li><b>Juego 1, traslado de riesgo:</b> elegir un proyecto muy arriesgado aunque tenga VAN negativo. Sube la volatilidad de V y con ella el valor de la opción E; el valor pasa de los obligacionistas a los accionistas.</li>
+   <li><b>Juego 2, negarse a aportar capital:</b> un proyecto seguro con VAN de +5 financiado con 10 de ampliación reparte el valor con los obligacionistas (la deuda sube 8 y las acciones 7). Al accionista no le compensa poner 10.</li>
+   <li><b>Otros:</b> repartir un dividendo líquido o alargar el plazo de la deuda. Liquidarlo todo y comprar letras no le interesa: beneficia a los obligacionistas.</li>
+  </ol>
+ </article>
+ <div class="sec"><h3>Comprueba el tema 7</h3><div class="quiz" data-tema="t7"></div></div>
+</div></section>
+
+<!-- ================= TEMA 8 ================= -->
+<section class="page" id="p-tema8"><div class="wrap">
+ <div class="pagehead"><h2>Tema 8. Interrelación de inversión y financiación</h2><div class="k"><small id="pr-t8">0 de 0 apartados</small><div class="meter"><i id="bar-t8"></i></div></div></div>
+ <p class="lead">Dos formas de meter la financiación en la valoración: ajustar la tasa (CMPC después de impuestos) o ajustar el valor (VAA). Coinciden solo con deuda reequilibrada.</p>
+
+ <article class="sec" data-id="t8-1"><h3>8.1 Ajustar la tasa o ajustar el valor</h3>
+  <ul><li><b>Ajustar la tasa:</b> descontar los flujos del caso base al CMPC después de impuestos.</li><li><b>Ajustar el valor:</b> VAN del caso base + VA de los efectos de la financiación (VAA).</li></ul>
+  <p>Fuente de las diapositivas: Brealey, Myers y Allen, capítulo 19.</p>
+ </article>
+
+ <article class="sec" data-id="t8-2"><h3>8.2 El CMPC después de impuestos</h3>
+  <p>El ahorro fiscal de los intereses reduce el coste efectivo de la deuda en el tipo impositivo marginal:</p>
+  <div class="tx">CMPC^{*}=r_D\,(1-t_c)\,\frac DV+r_E\,\frac EV\quad\left(+\,r_P\,\frac PV\ \text{con preferentes}\right)\qquad CMPC^{*}\lt r_A</div>
+  <p>Descontar al CMPC supone que el proyecto tiene:</p>
+  <ol><li>El mismo riesgo económico que los demás activos, constante durante toda su vida.</li><li>La misma fracción de deuda, constante toda su vida (D/V constante): <b>deuda reequilibrada</b>.</li></ol>
+  <div class="ex"><b>Corporación Sangría</b> Valores de mercado: D = 50, E = 75 (V = 125); rD = 8 %, rE = 14,6 %, t = 35 %.
+   <ol class="steps"><li>CMPC = 0,4·8·0,65 + 0,6·14,6 = 2,08 + 8,76 = <b>10,84 %</b>. rA = 0,4·8 + 0,6·14,6 = 11,96 %.</li><li>Prensa perpetua de 12,5 millones con flujos antes de impuestos de 2,085 millones: después de impuestos 2,085·0,65 = 1,355; VA = 1,355/0,1084 ≈ 12,5. VAN ≈ 0.</li><li>Con 25 millones de preferentes al 10 % (V = 150): CMPC = 8·0,65·50/150 + 14,6·75/150 + 10·25/150 = 10,70 % (cálculo propio con esos datos).</li></ol>
+  </div>
+  <ul><li>Pesos siempre a valor de mercado, nunca contables.</li><li>La deuda a corto plazo puede omitirse si es temporal. Los demás pasivos circulantes se restan del activo circulante (fondo de maniobra); la financiación a largo es la capitalización total.</li></ul>
+ </article>
+
+ <article class="sec" data-id="t8-3"><h3>8.3 Mismo riesgo económico, distinto riesgo financiero: los tres pasos</h3>
+  <ol>
+   <li><b>Desapalancar</b> (MM I): rA = (D/V)·rD + (E/V)·rE, sin impuestos.</li>
+   <li><b>Apalancar</b> con el nuevo endeudamiento (MM II): r′E = rA + (D′/E′)·(rA − r′D).</li>
+   <li><b>Nuevo CMPC</b> después de impuestos con los nuevos pesos y costes.</li>
+  </ol>
+  <div class="ex"><b>Ejemplo de las diapositivas: del 40 % al 20 % de deuda</b> rD = 6 % (sigue igual), rE = 12,4 %, t = 35 %. CMPC actual = 0,4·6·0,65 + 0,6·12,4 = 9 %.
+   <ol class="steps"><li>rA = 0,4·6 + 0,6·12,4 = 9,84 %.</li><li>D′/E′ = 0,2/0,8 = 0,25: r′E = 9,84 + 0,25·(9,84 − 6) = 10,80 %.</li><li>CMPC′ = 0,2·6·0,65 + 0,8·10,80 = <b>9,42 %</b>. Con menos deuda, menos ahorro fiscal y más CMPC.</li></ol>
+  </div>
+  <p>Si el proyecto es de <b>otro sector</b>, en el paso 1 se desapalanca la estructura del sector comparable, no la de la empresa.</p>
+ </article>
+
+ <article class="sec" data-id="t8-4"><h3>8.4 El valor actual ajustado (VAA)</h3>
+  <div class="tx">VAA=VAN_{\text{caso base}}+VA(\text{efectos de la financiación})</div>
+  <ul>
+   <li><b>VAN del caso base:</b> el del proyecto financiado solo con fondos propios. Flujos sin intereses ni devolución del préstamo, descontados a rA.</li>
+   <li><b>+ VA de los ahorros fiscales</b> por los intereses de la deuda.</li>
+   <li><b>− Costes de emisión o formalización</b>: −g·D·(1 − tc) en t = 0.</li>
+   <li><b>− VA de los costes de insolvencia.</b></li>
+   <li><b>+ Valor de los préstamos subvencionados</b> y <b>− efecto fiscal de las subvenciones de capital</b>.</li>
+  </ul>
+ </article>
+
+ <article class="sec" data-id="t8-5"><h3>8.5 Deuda fija frente a deuda reequilibrada</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th></th><th>Deuda fija</th><th>Deuda reequilibrada</th></tr></thead><tbody>
+   <tr><td>Hipótesis</td><td>Volumen de deuda con plan de amortización pactado; D/V va cambiando</td><td>La deuda se reajusta para que D/V sea constante</td></tr>
+   <tr><td>Riesgo de los ahorros fiscales</td><td>Bajo, como el de la deuda</td><td>Alto, como el de los activos</td></tr>
+   <tr><td>Tasa para los ahorros fiscales</td><td>rD</td><td>rA</td></tr>
+   <tr><td>VA de los ahorros fiscales</td><td>Mayor</td><td>Menor</td></tr>
+   <tr><td>Equivale a</td><td>Nada: el CMPC no vale</td><td>Descontar al CMPC después de impuestos</td></tr>
+  </tbody></table></div>
+  <p>Si solo hay ahorros fiscales, el método del CMPC coincide con el VAA de deuda reequilibrada: <b>el CMPC supone implícitamente deuda reequilibrada</b>.</p>
+  <div class="ex"><b>Proyecto perpetuo (segundo parcial de diciembre de 2024)</b> Mercado: D/V = 0,2, rD = 9 %, rE = 14 %, t = 30 %. Proyecto de 15 con VAN al CMPC de 1,854.
+   <ol class="steps"><li>CMPC = 0,2·9·0,7 + 0,8·14 = 12,46 %, así que el flujo anual es (15 + 1,854)·0,1246 = 2,10 (3,00 antes de impuestos).</li><li>rA = 0,2·9 + 0,8·14 = 13 %; VAN del caso base = −15 + 2,10/0,13 = 1,154 (valor económico).</li><li>Valor financiero = 1,854 − 1,154 = 0,700: el ahorro fiscal de la deuda reequilibrada descontado a rA.</li></ol>
+  </div>
+ </article>
+
+ <article class="sec" data-id="t8-6"><h3>8.6 Subvenciones y préstamos subvencionados</h3>
+  <ul>
+   <li><b>Subvención de capital:</b> entra dinero, pero se imputa como ingreso y paga impuestos en cada año en que se imputa. En el VAA su efecto fiscal resta: −tc × subvención imputada cada año. Ejemplo: 100 imputada en dos años a 50, con tc = 35 %, paga 17,5 cada año.</li>
+   <li><b>Préstamo subvencionado:</b> crea valor frente a quien se financia a tipo de mercado. Su VAN es lo recibido menos los pagos después de impuestos (intereses·(1 − tc) y principal), descontados al tipo de mercado después de impuestos.</li>
+  </ul>
+  <div class="tx">VAN_{pr\acute{e}stamo}=D-\sum_{t=1}^{n}\frac{r_{subv}\,D\,(1-t_c)}{\left(1+r_D(1-t_c)\right)^t}-\frac{D}{\left(1+r_D(1-t_c)\right)^n}</div>
+  <div class="ex"><b>Ejemplo de las diapositivas</b> 100.000 a 5 años, devolución al final, al 5 % subvencionado; mercado al 13 %; tc = 35 %.
+   <ol class="steps"><li>Tasa = 13·0,65 = 8,45 %. Pago neto anual = 5.000 − 1.750 = 3.250; el año 5, 103.250.</li><li>VAN = 100.000 − 3.250·a(4; 8,45 %) − 103.250/1,0845⁵ = <b>20.518</b>.</li><li>Con un préstamo al 13 % el mismo cálculo da 0: el préstamo de mercado no crea valor por esta vía.</li></ol>
+  </div>
+ </article>
+ <div class="sec"><h3>Comprueba el tema 8</h3><div class="quiz" data-tema="t8"></div></div>
+</div></section>
+
+<!-- ================= FLUJOS ================= -->
+<section class="page" id="p-flujos"><div class="wrap">
+ <div class="pagehead"><h2>Flujos del proyecto y método del práctico</h2><div class="k"><small id="pr-fl">0 de 0 apartados</small><div class="meter"><i id="bar-fl"></i></div></div></div>
+ <p class="lead">El práctico del segundo parcial casi siempre pide los flujos del tema 4. Aquí está lo imprescindible y el orden exacto para resolver un proyecto con financiación.</p>
+
+ <article class="sec" data-id="fl-1"><h3>Inversión inicial</h3>
+  <div class="tx">C_0=\text{activo}+\text{gastos iniciales}\,(1-t)+FM_0\ \left[-\ \text{venta neta del equipo viejo}\right]</div>
+  <ul><li>Gastos de puesta en marcha deducibles con otros beneficios en la empresa: cuestan G·(1 − t).</li><li>Costes hundidos: no entran. Activos propios con valor de mercado: entran como coste de oportunidad.</li></ul>
+ </article>
+
+ <article class="sec" data-id="fl-2"><h3>Flujos de explotación y fondo de maniobra</h3>
+  <div class="tx">Q_d=(I-C)(1-t)+CAF\cdot t-\Delta FM</div>
+  <ul>
+   <li>CAF lineal = (coste − valor residual contable)/años de amortización.</li>
+   <li><b>Fondo de maniobra operativo</b> = existencias + clientes − proveedores. Sin tesorería, inversiones financieras temporales, deuda bancaria temporal ni proveedores de inmovilizado.</li>
+   <li>Si el FM sube, el aumento resta en ese año; si baja, suma.</li>
+   <li>Sin intereses: la financiación va en el VAA o en el CMPC.</li>
+  </ul>
+ </article>
+
+ <article class="sec" data-id="fl-3"><h3>Valor residual</h3>
+  <div class="tx">VR=P_v-(P_v-VC)\,t\qquad FM_{recuperado}=p\cdot FM+(1-p)\cdot FM\cdot t</div>
+  <p>Solo paga impuestos la plusvalía; una minusvalía ahorra impuestos. Si el FM se recupera por un porcentaje p de su valor contable, la pérdida es deducible.</p>
+ </article>
+
+ <article class="sec" data-id="fl-4"><h3>Cuadro del préstamo</h3>
+  <div class="tx">\text{Francés: } a=D\,\frac{i}{1-(1+i)^{-n}},\quad Int_t=S_{t-1}\,i\qquad \text{Americano: } Int_t=D\,i,\ \text{principal al final}</div>
+  <p>Ahorro fiscal de cada año = tc·Intt. Con deuda fija se descuenta a rD (el tipo del préstamo).</p>
+ </article>
+
+ <article class="sec" data-id="fl-5"><h3>Método del problema con financiación (P59–P65)</h3>
+  <ol>
+   <li><b>Tasa rA:</b> CAPM con βA; o Gordon (rE = D1/P0 + g) y luego rA = (D/V)rD + (E/V)rE; o desapalancando la beta de comparables.</li>
+   <li><b>C0:</b> activo + gastos iniciales·(1 − t) + FM inicial.</li>
+   <li><b>Flujos:</b> (I − C)(1 − t) + CAF·t − ΔFM.</li>
+   <li><b>Valor residual:</b> venta ∓ plusvalía o minusvalía·t; FM recuperado.</li>
+   <li><b>VAN del caso base</b> a rA, sin intereses ni devoluciones.</li>
+   <li><b>Préstamo:</b> cuadro de intereses (francés o americano) y AF = tc·Intt, descontados a rD si la deuda es fija.</li>
+   <li><b>Gastos de formalización:</b> −g·D·(1 − tc) en t = 0.</li>
+   <li><b>VAA</b> = VAN base + VA(AF) − gastos. Si piden la tasa ajustada: VAN al CMPC con los mismos flujos.</li>
+   <li><b>Sustitución o ampliación:</b> todo incremental (ingresos, costes, CAF, FM, valor residual).</li>
+  </ol>
+  <div class="ex"><b>Problema 59 (VAN al CMPC), resultados para comprobar</b> C0 = 160.500 + 8.000·0,75 + 50.000 = 216.500. Flujos: 84.562,50; 45.650; 55.687,50; 61.987,50; 66.200. VR = 56.250 (máquinas) + 8.500 (FM) = 64.750. D = 80.250 y E = 136.250, así que CMPC = 0,3707·5·0,75 + 0,6293·11,75 = 8,78 %. VAN = 73.282,26: se acepta. Ni intereses ni dividendos entran en los flujos.</div>
+  <div class="ex"><b>Problema 60 (VAA con préstamo francés)</b> está resuelto paso a paso en Práctica, ejercicio «VAA con préstamo». VAN base −33.008,49; VA(AF) 1.771,18; VAA −31.237,31; ingresos mínimos 43.331,59 (el enunciado oficial trae una errata: 432.331,67).</div>
+ </article>
+ <div class="sec"><h3>Comprueba los flujos</h3><div class="quiz" data-tema="fl"></div></div>
+</div></section>
+
+<!-- ================= EJERCICIOS COMPLETOS ================= -->
+<section class="page" id="p-ejercicios"><div class="wrap">
+ <div class="pagehead"><h2>Ejercicios completos con teoría</h2><div class="k"><small id="exProg">0 apartados resueltos</small><div class="meter"><i id="exBar"></i></div></div></div>
+ <p class="lead">Un ejercicio largo por cada tipo, sacado de tu relación de problemas y de exámenes reales. Cada apartado trae la teoría que necesitas y entre apartados hay preguntas de teoría como las del test: repasas los dos a la vez.</p>
+ <div class="chips" id="exNav" style="margin:12px 0"></div>
+ <div id="exBox"></div>
+</div></section>
+
+<!-- ================= FORMULARIO ================= -->
+<section class="page" id="p-formulario"><div class="wrap">
+ <div class="pagehead"><h2>Formulario</h2></div>
+ <p class="lead">Todas las fórmulas de los temas 5 a 8 y de los flujos. Activa «Modo memorizar» para ocultarlas y pulsa cada una para comprobar si la sabías.</p>
+ <div class="row" style="margin:12px 0"><button class="chip" id="memo" aria-pressed="false">Modo memorizar</button><div class="chips" id="formF"></div></div>
+ <div id="formList" class="grid"></div>
+</div></section>
+
+<!-- ================= CALCULADORAS ================= -->
+<section class="page" id="p-calculadoras"><div class="wrap">
+ <div class="pagehead"><h2>Calculadoras</h2></div>
+ <p class="lead">Mete los datos de cualquier problema y comprueba tu resultado. Cada calculadora enseña los pasos con tus números.</p>
+ <div class="chips" id="calcNav" style="margin:12px 0"></div>
+ <div id="calcBox"></div>
+</div></section>
+
+<!-- ================= PRÁCTICA ================= -->
+<section class="page" id="p-practica"><div class="wrap">
+ <div class="pagehead"><h2>Práctica con números nuevos</h2><div class="k"><small id="prPr">0 ejercicios resueltos</small></div></div>
+ <p class="lead">Cada ejercicio se genera con datos aleatorios. Resuélvelo en papel, escribe tus resultados y pulsa «Comprobar». Si te atascas, mira la solución paso a paso y pide otro.</p>
+ <div class="chips" id="prNav" style="margin:12px 0"></div>
+ <div id="prBox"></div>
+</div></section>
+
+<!-- ================= TEST ================= -->
+<section class="page" id="p-test"><div class="wrap">
+ <div class="pagehead"><h2>Test</h2><div class="k"><small id="tStat">Sin respuestas todavía</small></div></div>
+ <p class="lead">Practica con corrección inmediata, haz un simulacro como el del examen (5 preguntas, −0,25 por fallo) o entrena las trampas de verdadero o falso.</p>
+ <div class="stack-y" style="margin:12px 0">
+  <div class="chips" id="tMode"></div>
+  <div class="chips" id="tTema"></div>
+ </div>
+ <div id="tStats" class="card" style="margin-bottom:14px"></div>
+ <div id="tBox"></div>
+</div></section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="page" id="p-flashcards"><div class="wrap">
+ <div class="pagehead"><h2>Flashcards</h2><div class="k"><small id="fcStat"></small></div></div>
+ <p class="lead">Lee el concepto, intenta explicarlo en voz alta y pulsa la tarjeta para ver la respuesta. Marca si la sabías: las que no, vuelven antes.</p>
+ <div class="chips" id="fcF" style="margin:12px 0"></div>
+ <div class="card fc" id="fcCard" tabindex="0" role="button" aria-label="Girar tarjeta"></div>
+ <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="fcNo">Repasar otra vez</button><button class="btn" id="fcYes">La sabía</button></div>
+</div></section>
+
+<!-- ================= EXAMEN ================= -->
+<section class="page" id="p-examen"><div class="wrap">
+ <div class="pagehead"><h2>Errores típicos y día del examen</h2></div>
+ <p class="lead">La mayoría de los puntos se pierden por tres cosas: confundir D/E con D/V, descontar con la tasa equivocada y meter los intereses en los flujos del caso base.</p>
+ <div class="g2" style="margin-top:16px">
+  <div class="card"><h3>Errores en el práctico</h3><ul>
+   <li><b>D/V frente a D/E:</b> rA y βA se ponderan sobre V; MM II usa D/E.</li>
+   <li><b>Pesos contables:</b> el CMPC y rA van con valores de mercado.</li>
+   <li><b>Descontar con rE</b> de una empresa endeudada sin desapalancar: rE incluye riesgo financiero.</li>
+   <li><b>Intereses o dividendos en el caso base:</b> nunca. La financiación va en el VAA o en el CMPC, no en los dos.</li>
+   <li><b>Tasa de los ahorros fiscales:</b> deuda fija a rD; reequilibrada a rA.</li>
+   <li><b>Gastos de formalización:</b> en t = 0 y netos de impuestos.</li>
+   <li><b>Proyecto de otro sector:</b> desapalancar el comparable, no la empresa.</li>
+   <li><b>Infra/sobrevalorado al revés:</b> encima de la SML = precio bajo = infravalorado.</li>
+   <li><b>Pesos de cartera:</b> por euros, no por número de acciones.</li>
+   <li><b>Cartera mixta:</b> σ = x2·σS, sin término de covarianza.</li>
+   <li><b>FM operativo:</b> sin tesorería ni partidas financieras; si sube, resta.</li>
+   <li><b>Unidades:</b> no mezclar % y tanto por uno en la misma varianza.</li>
+  </ul></div>
+  <div class="card"><h3>Estrategia para el test</h3><ul>
+   <li>Lee la frase entera y busca la palabra cambiada: mayor/menor, fija/reequilibrada, rA/rD, D/E o D/V, proporcional/constante.</li>
+   <li>Lee la justificación («porque…»): muchas opciones tienen bien la idea y mal la razón.</li>
+   <li>Con 4 opciones y −0,25 por fallo, contestar al azar ya tiene esperanza positiva (+0,06). Descartando una opción, +0,17; descartando dos, +0,38. Contesta siempre que descartes al menos una.</li>
+  </ul>
+  <h3 style="margin-top:20px">Checklist del día</h3><div id="dayList"></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Fuentes</h3><ul>
+  <li>Diapositivas oficiales de los temas 5, 6, 7 y 8 (Departamento de Economía Financiera y Contabilidad) y soluciones de clase de los problemas 26, 27, 32, 34, 35 y 48.</li>
+  <li><a href="https://repasaya.juliancarrion.dev/ade/5/c1/direccion-financiera/">repasaYA, Dirección Financiera</a>: apuntes del segundo parcial, relación de problemas 26–65 resuelta.</li>
+  <li><a href="https://elblogdeismael.github.io/doble-grado/quinto/">El blog de Ismael, quinto curso</a>: problemas tipo del parcial 2 con exámenes reales.</li>
+  <li>Las preguntas de test, verdadero/falso y flashcards de esta guía están redactadas a partir de ese material.</li>
+ </ul></div>
+</div></section>
+</main>
+<footer><div class="wrap">Tu progreso se guarda solo en este navegador.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script src="casos.js"></script>
+<script src="explicaciones.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
