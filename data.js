@@ -1,6 +1,6 @@
 /* Contenido de estudio: banco de test, verdadero/falso, flashcards y formulario (temas 5 a 8 + flujos). */
 window.DF = {
-temas: {t5:"Tema 5 · Riesgo y CAPM", t6:"Tema 6 · Coste de capital", t7:"Tema 7 · Endeudamiento (MM)", t8:"Tema 8 · CMPC y VAA", fl:"Flujos del proyecto"},
+temas: {t1:"Tema 1 · Decisión financiera y Fisher", t2:"Tema 2 · Valoración de acciones y bonos", t3:"Tema 3 · Criterios de inversión", t4:"Tema 4 · Flujos de caja y VAN", t5:"Tema 5 · Riesgo y CAPM", t6:"Tema 6 · Coste de capital", t7:"Tema 7 · Endeudamiento (MM)", t8:"Tema 8 · CMPC y VAA", fl:"Flujos del proyecto"},
 
 /* [tema, enunciado, [opciones], índice correcto, explicación] */
 Q: [

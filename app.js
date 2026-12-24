@@ -59,8 +59,12 @@ function testStat(t) {
 /* ---------- cuenta atrás ---------- */
 function countdown() {
   const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((new Date(2026, 11, 15) - today) / 86400000);
-  const n = $("#cdN"), u = $("#cdU"), m = $("#mDays");
+  const n = $("#cdN"), u = $("#cdU"), m = $("#mDays"), f = $("#exDate");
+  $("#cd").classList.remove("hide");
+  if (!f.dataset.on) { f.dataset.on = 1; f.value = S.fecha || ""; f.addEventListener("change", () => { S.fecha = f.value; save(); countdown(); }); }
+  const p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(S.fecha || "");
+  if (!p) { n.textContent = "8"; u.textContent = "temas entran en el examen final"; m.textContent = ""; return; }
+  const days = Math.round((new Date(+p[1], +p[2] - 1, +p[3]) - today) / 86400000);
   if (days > 1) { n.textContent = days; u.textContent = "días para el examen"; m.innerHTML = "Examen en <strong>" + days + " días</strong>"; }
   else if (days === 1) { n.textContent = "1"; u.textContent = "día para el examen"; m.innerHTML = "Examen <strong>mañana</strong>"; }
   else if (days === 0) { n.textContent = "Hoy"; u.textContent = "es el examen"; m.innerHTML = "<strong>Examen hoy</strong>"; }
@@ -101,13 +105,13 @@ function refresh() {
 
 /* ---------- checklists ---------- */
 const PLAN = [
- ["p1","Domingo · Formulario de memoria (escríbelo dos veces sin mirar) y tema 5 completo"],
- ["p2","Domingo · Práctica: cartera de dos títulos, cartera mixta y SML"],
- ["p3","Lunes mañana · Temas 6 y 7 completos, con su test de cada tema"],
- ["p4","Lunes mañana · Práctica: estructura de capital, betas de comparables y MM con impuestos"],
- ["p5","Lunes tarde · Tema 8 y flujos; práctica de CMPC (tres pasos) y VAA con préstamo, dos veces cada uno"],
- ["p6","Lunes noche · Dos simulacros de test y repaso de las falladas"],
- ["p7","Martes · Flashcards, formulario en modo memorizar y errores típicos"]];
+ ["g1","Acciones (tema 2): ejercicios 15, 16 y 17. Es el problema que más se ha repetido"],
+ ["g2","Proyecto, flujos y VAN (tema 4): ejercicios 20, 21 y 22"],
+ ["g3","Carteras y CAPM (tema 5): ejercicios 1, 3 y 4"],
+ ["g4","CMPC, VAA y Modigliani-Miller (temas 7 y 8): ejercicios 10, 12 y 9"],
+ ["g5","Cortos de la primera parte: Fisher (14), bonos (18), VAN y TIR (19), renovación (23) y CAE (24)"],
+ ["g6","Si te sobra tiempo: ejercicios 2, 5, 6, 7, 8, 11, 13 y del 25 al 29"],
+ ["g7","Dos simulacros de test y lectura del resumen final"]];
 const DAY = [
  ["d1","Calculadora con pilas, y saber hacer potencias negativas como 1,07^−5"],
  ["d2","Escribir el formulario en el borrador nada más empezar"],
@@ -634,8 +638,11 @@ function showSol() {
 }
 
 /* ---------- ejercicios completos ---------- */
+const inited = {};
 const CASOS = window.CASOS || [];
 S.ex = S.ex || {};
+const CAE_TXT = {mucho:"Cae mucho", veces:"Ha caído alguna vez", test:"Cae en el test", relacion:"Solo en la relación"};
+const PARTES = [[1,"Primera parte · temas 1 a 4"],[2,"Segunda parte · temas 5 a 8"]];
 let exCur = CASOS.length ? CASOS[0].id : null;
 const exDone = c => Object.keys(S.ex[c.id] || {}).filter(k => (S.ex[c.id] || {})[k]).length;
 function exMark(c, k) { const r = S.ex[c.id] || {}; if (!r[k]) { r[k] = true; S.ex[c.id] = r; save(); renderExNav(); exProgress(); } }
@@ -646,7 +653,7 @@ function exProgress() {
   if (b) b.style.width = (tot ? 100 * d / tot : 0) + "%";
 }
 function renderExNav() {
-  $("#exNav").innerHTML = CASOS.map((c, i) => '<button class="chip" data-x="' + c.id + '" aria-pressed="' + (exCur === c.id) + '">' + (i + 1) + ". " + esc(c.titulo) + " · " + exDone(c) + "/" + c.pasos.length + "</button>").join("");
+  $("#exNav").innerHTML = PARTES.map(([n, t]) => '<div class="exgr"><h3>' + t + '</h3><div class="chips">' + CASOS.map((c, i) => c.parte !== n ? "" : '<button class="chip" data-x="' + c.id + '" aria-pressed="' + (exCur === c.id) + '">' + (c.cae === "mucho" ? '<span class="top" title="Cae mucho">★</span> ' : "") + (i + 1) + ". " + esc(c.titulo) + " · " + exDone(c) + "/" + c.pasos.length + "</button>").join("") + "</div></div>").join("");
 }
 $("#exNav").addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (b) { exCur = b.dataset.x; renderEx(); $("#exBox").scrollIntoView({block:"start"}); } });
 function askRow(id, a) {
@@ -657,10 +664,11 @@ function askRow(id, a) {
 }
 const askVal = a => Array.isArray(a[2]) ? a[2][a[1]] : a[2] === "%" ? pc(a[1]) : a[2] === "€" ? eu(a[1], Math.abs(a[1]) < 20 ? 4 : 2) : nf(a[1], 4);
 function renderEx() {
+  if (!inited.x) { inited.x = 1; const f = CASOS.find(c => c.parte === 1 && exDone(c) < c.pasos.length); if (f) exCur = f.id; }
   renderExNav(); exProgress();
   const i = CASOS.findIndex(x => x.id === exCur), c = CASOS[i], done = S.ex[c.id] || {};
   const box = $("#exBox");
-  box.innerHTML = '<div class="card"><div class="row"><span class="pill">' + esc(D.temas[c.tema]) + '</span><span class="pill">Basado en: ' + esc(c.fuente) + '</span></div><h3 style="margin-top:10px">' + (i + 1) + ". " + esc(c.titulo) + '</h3><div class="ex"><span class="h">Teoría que vas a usar</span>' + c.teoria + '</div><div class="ex" style="border:1.5px solid var(--line)"><span class="h">Enunciado</span>' + esc(c.enunciado) + "</div></div>" +
+  box.innerHTML = '<div class="card"><div class="row"><span class="pill">' + esc(D.temas[c.tema]) + '</span>' + (c.cae ? '<span class="pill' + (c.cae === "mucho" ? " hot" : "") + '">' + CAE_TXT[c.cae] + "</span>" : "") + '<span class="pill">Basado en: ' + esc(c.fuente) + '</span></div><h3 style="margin-top:10px">' + (i + 1) + ". " + esc(c.titulo) + '</h3><div class="ex"><span class="h">Teoría que vas a usar</span>' + c.teoria + '</div><div class="ex" style="border:1.5px solid var(--line)"><span class="h">Enunciado</span>' + esc(c.enunciado) + (c.tabla || "") + "</div></div>" +
     c.pasos.map((p, k) => '<div class="q" id="ex-' + k + '"><div class="meta">' + (p.t === "test" ? "Pregunta de teoría" : "Apartado") + " · paso " + (k + 1) + " de " + c.pasos.length + (done[k] ? ' · <b style="color:var(--ok)">resuelto</b>' : "") + "</div>" +
       (p.t === "num"
         ? '<div class="warn small"><b>Teoría:</b> ' + esc(p.teoria) + '</div><div class="stem">' + esc(p.q) + "</div>" + p.asks.map((a, j) => askRow("x" + k + "-" + j, a)).join("") + '<div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-chk="' + k + '">Comprobar</button><button class="btn sm ghost" type="button" data-sol="' + k + '">Ver solución</button></div><div class="fb"></div>'
@@ -687,7 +695,7 @@ $("#exBox").addEventListener("click", e => {
     else fb.innerHTML = '<div class="expl bad" style="margin-top:10px"><b>Aún no.</b> Repasa la teoría del recuadro y el redondeo (usa coma para los decimales). Si te atascas, mira la solución.</div>';
   } else if (sl) {
     const k = +sl.dataset.sol, p = c.pasos[k];
-    $("#ex-" + k + " .fb").innerHTML = '<div class="expl"><b>Solución explicada</b><ol class="steps">' + p.sol.map(s => "<li>" + md(s) + "</li>").join("") + '</ol><div class="out">' + p.asks.map(a => '<div class="v"><small>' + esc(a[0]) + "</small><b>" + esc(askVal(a)) + "</b></div>").join("") + "</div></div>";
+    $("#ex-" + k + " .fb").innerHTML = '<div class="expl"><b>Solución explicada</b><ol class="steps">' + p.sol.map(s => "<li>" + md(s) + "</li>").join("") + "</ol>" + (p.tabla || "") + '<div class="out">' + p.asks.map(a => '<div class="v"><small>' + esc(a[0]) + "</small><b>" + esc(askVal(a)) + "</b></div>").join("") + "</div></div>";
   } else if (op && !op.disabled) {
     const k = +op.dataset.k, p = c.pasos[k], j = +op.dataset.o, card = $("#ex-" + k);
     card.querySelectorAll(".opt").forEach(b => { b.disabled = true; const o = +b.dataset.o; if (o === p.k) b.classList.add("ok"); else if (o === j) b.classList.add("bad"); });
@@ -698,7 +706,6 @@ $("#exBox").addEventListener("click", e => {
 
 /* ---------- navegación ---------- */
 const PAGES = ["inicio","tema5","tema6","tema7","tema8","flujos","ejercicios","formulario","calculadoras","practica","test","flashcards","examen"];
-const inited = {};
 function route() {
   let h = location.hash.slice(1);
   if (!PAGES.includes(h)) h = "inicio";

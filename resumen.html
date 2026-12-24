@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resumen final · Dirección Financiera (temas 5–8)</title>
+<title>Resumen final · Dirección Financiera (temas 1–8)</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#52231a">
 <link rel="stylesheet" href="styles.css">
@@ -38,6 +38,10 @@
  .back:hover{color:#fff}
  sub,sup{font-size:.72em}
  @media print{header.top{display:none}section.t{break-inside:avoid;border-color:#999}}
+ .toch{font-size:15px;margin:14px 0 0;color:var(--muted);text-transform:none;letter-spacing:0}
+ .parte{margin:38px 0 0;font-size:clamp(24px,3.4vw,34px)}
+ .cae{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-right:6px}
+ .cae.hot{background:var(--acc2);border-color:var(--acc2);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -51,26 +55,62 @@
 <main>
 <div class="wrap narrow">
  <h1>Cómo hacer cada tipo de ejercicio</h1>
- <p class="intro">Léelo de arriba abajo antes de entrar. Cada fórmula aparece <b>una sola vez</b>, con su número (F1…F28). Cuando un tipo de ejercicio vuelve a usarla, verás solo la referencia, por ejemplo <span class="ref">(F8)</span>. Los números de los ejemplos son los de los 13 ejercicios de la guía.</p>
+ <p class="intro">Toda la asignatura, temas 1 a 8. Cada fórmula aparece <b>una sola vez</b>, con su número (F1…F41). Cuando un ejercicio vuelve a usarla, verás solo la referencia, por ejemplo <span class="ref">(F28)</span>. Los números de los ejemplos son los de los ejercicios de la guía.</p>
  <ul class="toc">
-  <li><a href="#t0">0 · Antes de empezar</a></li>
-  <li><a href="#t1">1 · Cartera de 2 títulos</a></li>
-  <li><a href="#t2">2 · Cartera de N títulos</a></li>
-  <li><a href="#t3">3 · CAPM</a></li>
-  <li><a href="#t4">4 · Estructura y betas</a></li>
-  <li><a href="#t5">5 · Comparables</a></li>
-  <li><a href="#t6">6 · Fase piloto</a></li>
-  <li><a href="#t7">7 · Equivalentes ciertos</a></li>
-  <li><a href="#t8">8 · Modigliani-Miller</a></li>
-  <li><a href="#t9">9 · CMPC y tres pasos</a></li>
-  <li><a href="#t10">10 · Valor económico y financiero</a></li>
-  <li><a href="#t11">11 · Flujos de un proyecto</a></li>
-  <li><a href="#t12">12 · VAA</a></li>
-  <li><a href="#t13">Checklist final</a></li>
+  <li><a href="#cae">★ Qué ha caído</a></li>
+  <li><a href="#s0">0 · Antes de empezar</a></li>
+  <li><a href="#fin">Checklist final</a></li>
+ </ul>
+ <h3 class="toch">Primera parte</h3>
+ <ul class="toc">
+  <li><a href="#s1">1 · Fisher</a></li>
+  <li><a href="#s2">2 · Gordon, VAOC y PER</a></li>
+  <li><a href="#s3">3 · Acciones por fases</a></li>
+  <li><a href="#s4">4 · Reinversiones puntuales</a></li>
+  <li><a href="#s5">5 · Bonos</a></li>
+  <li><a href="#s6">6 · VAN, TIR e inflación</a></li>
+  <li><a href="#s7">7 · Proyecto completo</a></li>
+  <li><a href="#s8">8 · Incremental</a></li>
+  <li><a href="#s9">9 · Renovar o cerrar</a></li>
+  <li><a href="#s10">10 · CAE</a></li>
+  <li><a href="#s11">11 · Punto muerto</a></li>
+  <li><a href="#s12">12 · Desde el balance</a></li>
+ </ul>
+ <h3 class="toch">Segunda parte</h3>
+ <ul class="toc">
+  <li><a href="#s13">13 · Cartera de 2 títulos</a></li>
+  <li><a href="#s14">14 · Cartera de N títulos</a></li>
+  <li><a href="#s15">15 · CAPM</a></li>
+  <li><a href="#s16">16 · Estructura y betas</a></li>
+  <li><a href="#s17">17 · Comparables</a></li>
+  <li><a href="#s18">18 · Fase piloto</a></li>
+  <li><a href="#s19">19 · Equivalentes ciertos</a></li>
+  <li><a href="#s20">20 · Modigliani-Miller</a></li>
+  <li><a href="#s21">21 · CMPC y tres pasos</a></li>
+  <li><a href="#s22">22 · Valor económico y financiero</a></li>
+  <li><a href="#s23">23 · VAA</a></li>
  </ul>
 
- <!-- 0 -->
- <section class="t" id="t0">
+ <section class="t" id="cae">
+  <h2><span class="n">★</span>Qué ha caído en los exámenes</h2>
+  <p class="src">Exámenes de otros años recopilados por repasaYA y El blog de Ismael. No están todos: algunos solo se conocen en parte.</p>
+  <div class="scroll"><table>
+   <tr><th>Tipo de ejercicio</th><th>Exámenes en que ha caído</th><th>Sección</th></tr>
+   <tr><td><b>Valoración de acciones</b> (Gordon, fases, VAOC)</td><td>Unos 13, casi todos: parciales de 2018-19, 2024 y 2025; ordinarias de 2023-24, 2025 y 2026; 2012</td><td><a href="#s2">2</a>, <a href="#s3">3</a>, <a href="#s4">4</a></td></tr>
+   <tr><td><b>Proyecto: flujos, valor residual y VAN</b></td><td>Unos 7: septiembre de 2012, parcial de 2016, ordinarias de 2023-24 y 2025, FICO de enero de 2026</td><td><a href="#s7">7</a>, <a href="#s8">8</a></td></tr>
+   <tr><td><b>Carteras y CAPM</b></td><td>Ordinarias de 2023-24, 2025 y 2026 (ADE y FICO); segundo parcial de 2025</td><td><a href="#s13">13</a>, <a href="#s14">14</a>, <a href="#s15">15</a></td></tr>
+   <tr><td>CMPC, VAA y valor económico</td><td>Segundos parciales de 2024 y 2025; apartado de VAA en la ordinaria de 2025</td><td><a href="#s21">21</a>, <a href="#s22">22</a>, <a href="#s23">23</a></td></tr>
+   <tr><td>Renovación de equipos</td><td>Febrero de 2012 y julio de 2020</td><td><a href="#s9">9</a></td></tr>
+   <tr><td>CAE</td><td>Parcial de 2018-19 y muchas preguntas de test</td><td><a href="#s10">10</a></td></tr>
+   <tr><td>Bonos</td><td>FICO, octubre de 2018, y preguntas de test</td><td><a href="#s5">5</a></td></tr>
+   <tr><td>Modigliani-Miller (arbitraje)</td><td>Extraordinaria de 2023</td><td><a href="#s20">20</a></td></tr>
+   <tr><td>Fisher, VAN y TIR, inflación, estructura y betas</td><td>Preguntas de test</td><td><a href="#s1">1</a>, <a href="#s6">6</a>, <a href="#s16">16</a></td></tr>
+   <tr><td>Comparables, fase piloto, equivalentes ciertos, punto muerto, balance proyectado</td><td>No constan en exámenes: están en la relación o en los propuestos de clase</td><td><a href="#s11">11</a>, <a href="#s12">12</a>, <a href="#s17">17</a>, <a href="#s18">18</a>, <a href="#s19">19</a></td></tr>
+  </table></div>
+  <div class="ojo"><b>El patrón:</b> las ordinarias de ADE de 2023-24 y de 2025 tuvieron tres problemas: uno de <b>proyecto</b>, uno de <b>carteras o CAPM</b> y uno de <b>acciones</b>. De la de 2026 se conocen dos: acciones y una cartera de tres títulos. Si vas justo de tiempo, empieza por las secciones 3, 4, 7, 13, 14 y 15.</div>
+ </section>
+
+ <section class="t" id="s0">
   <h2><span class="n">0</span>Antes de empezar</h2>
   <h3>Diccionario: qué palabra del enunciado es cada símbolo</h3>
   <div class="scroll"><table>
@@ -89,7 +129,12 @@
    <tr><td>deuda / capital propio, ratio de endeudamiento</td><td>D/E</td></tr>
    <tr><td>porcentaje de deuda sobre el total, «se financia con un 40 % de deuda»</td><td>D/V (V = D + E)</td></tr>
    <tr><td>impuesto de sociedades</td><td>t (o T<sub>c</sub>)</td></tr>
-   <tr><td>rentabilidad por dividendo; crecimiento de los dividendos</td><td>D<sub>1</sub>/P<sub>0</sub>; g</td></tr>
+   <tr><td>tasa de capitalización del mercado, coste de oportunidad</td><td>r</td></tr>
+   <tr><td>beneficio por acción; dividendo por acción</td><td>BPA; DIV</td></tr>
+   <tr><td>tasa de reparto; tasa de retención o de reinversión</td><td>1 − b; b</td></tr>
+   <tr><td>rentabilidad del capital invertido, de las reinversiones</td><td>ROE</td></tr>
+   <tr><td>cuota de amortización; fondo de maniobra; valor neto contable</td><td>CAF; FM; VNC</td></tr>
+   <tr><td>rentabilidad por dividendo; crecimiento de los dividendos</td><td>DIV<sub>1</sub>/P<sub>0</sub>; g</td></tr>
   </table></div>
   <h3>Reglas de oro</h3>
   <ul>
@@ -102,10 +147,249 @@
   </ul>
  </section>
 
+ <h2 class="parte">Primera parte: temas 1 a 4</h2>
  <!-- 1 -->
- <section class="t" id="t1">
-  <h2><span class="n">1</span>Cartera de 2 títulos, apalancada y de mínimo riesgo</h2>
-  <p class="src">Tema 5 · Ejercicios 1 (Repsol-Endesa) y 2 (frontera)</p>
+ <section class="t" id="s1">
+  <h2><span class="n">1</span>Fisher: riqueza hoy y riqueza mañana</h2>
+  <p class="src"><span class="cae">Cae en el test</span> Tema 1 · Ejercicio 14 (problema 3 y parcial 2018-19)</p>
+  <h3>Cómo reconocerlo</h3>
+  <p>Un inversor, un año, un tipo de interés, y palabras como «preferencia por el consumo futuro» o «actual».</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>VAN y flujo.</b> Si te dan el VAN, despejas el flujo: C<sub>1</sub> = (VAN + C<sub>0</sub>)·(1 + r).
+    <div class="f"><span class="id">F1</span> VAN = −C<sub>0</sub> + Σ C<sub>t</sub>/(1 + r)<sup>t</sup></div></li>
+   <li><b>Prefiere mañana:</b> presta lo que le sobra. Riqueza en t = 1: flujo + sobrante·(1 + r). Aumento = VAN·(1 + r).</li>
+   <li><b>Prefiere hoy:</b> se endeuda contra el flujo. Puede gastar hoy: sobrante + C<sub>1</sub>/(1 + r). Aumento = VAN.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 14).</b> 12.000 €, invierte 4.000, VAN 2.000, r = 4 %: C<sub>1</sub> = 6.000·1,04 = 6.240. Mañana: 6.240 + 8.000·1,04 = 14.560 frente a 12.480, gana 2.080. Hoy: 8.000 + 6.000 = 14.000, gana 2.000.</div>
+  <div class="ojo"><b>Ojo / teoría que cae:</b><ul>
+   <li><b>Separación de Fisher:</b> la inversión óptima no depende de los gustos de los accionistas. El director financiero maximiza el VAN y punto.</li>
+   <li>Si baja r, se invierte más: mejora quien se endeuda y empeora quien presta.</li>
+   <li>Si el tipo de endeudarse es mayor que el de prestar, la separación se rompe: no hay acuerdo.</li>
+  </ul></div>
+ </section>
+
+ <!-- 2 -->
+ <section class="t" id="s2">
+  <h2><span class="n">2</span>Precio de una acción: Gordon, VAOC y PER</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 2 · Ejercicio 15 (Lauson, parcial 2024; ALFA, julio de 2020)</p>
+  <h3>Cómo reconocerlo</h3>
+  <p>BPA, dividendos, tasa de reparto o de retención, ROE y «tasa de capitalización» (es r). Crecimiento constante para siempre.</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>Crecimiento.</b> b es lo que <b>no</b> se reparte: b = 1 − dividendos/beneficio.
+    <div class="f"><span class="id">F2</span> g = b·ROE</div></li>
+   <li><b>Precio.</b> Con el dividendo del <b>año que viene</b>: DIV<sub>1</sub> = DIV<sub>0</sub>·(1 + g). Si te dan el precio, despejas r. Si no te dan r, sale del CAPM <span class="ref">(F28)</span>.
+    <div class="f"><span class="id">F3</span> P<sub>0</sub> = DIV<sub>1</sub>/(r − g) <span class="nm">(Gordon, exige r &gt; g)</span> &nbsp;⇒&nbsp; r = DIV<sub>1</sub>/P<sub>0</sub> + g</div></li>
+   <li><b>Valor sin crecimiento.</b> Si repartiera todo, el beneficio sería una perpetuidad:
+    <div class="f"><span class="id">F4</span> VA de una perpetuidad = C/r</div></li>
+   <li><b>VAOC y PER.</b>
+    <div class="f"><span class="id">F5</span> P<sub>0</sub> = BPA<sub>1</sub>/r + VAOC &nbsp;&nbsp; PER = P<sub>0</sub>/BPA<sub>1</sub></div></li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 15).</b> Reparto = 750.000/2.142.857 = 35 %, b = 65 %, g = 0,65·9,23 = 6 %. DIV<sub>0</sub> = 1,50 y DIV<sub>1</sub> = 1,59. P<sub>0</sub> = 1,59/(0,10 − 0,06) = 39,75 €. BPA<sub>1</sub>/r = 4,54/0,10 = 45,43, así que VAOC = −5,68.</div>
+  <div class="ojo"><b>Ojo / teoría que cae:</b><ul>
+   <li><b>La regla del comentario:</b> ROE &gt; r crea valor (VAOC &gt; 0); ROE = r no cambia nada (VAOC = 0); ROE &lt; r destruye valor. Crecer no es crear valor.</li>
+   <li>BPA<sub>1</sub>/P<sub>0</sub> solo es igual a r si VAOC = 0. Con VAOC &gt; 0 es menor.</li>
+   <li>El precio no depende de cuánto tiempo guardes la acción.</li>
+   <li>El crecimiento depende de las dos cosas, b <b>y</b> ROE, no de una sola.</li>
+  </ul></div>
+ </section>
+
+ <!-- 3 -->
+ <section class="t" id="s3">
+  <h2><span class="n">3</span>Acciones con crecimiento por fases</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 2 · Ejercicio 16 (parcial 2018-19; Trank, ordinaria 2026)</p>
+  <h3>Cómo reconocerlo</h3>
+  <p>«Durante los próximos 2 años… después la competencia hará que la ROE descienda…» o «se agotan las oportunidades y se reparte todo».</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>BPA<sub>1</sub>.</b> Te lo dan, o es ROE × capital contable por acción, o DIV<sub>1</sub>/tasa de reparto.</li>
+   <li><b>Tabla año a año</b> hasta que se estabilice: BPA, dividendo (reparto·BPA) y reinversión (b·BPA). BPA<sub>t+1</sub> = BPA<sub>t</sub> + ROE·reinversión<sub>t</sub>.</li>
+   <li><b>Por dividendos.</b> Precio terminal P<sub>T</sub>: con Gordon <span class="ref">(F3)</span> si sigue creciendo, o BPA<sub>T+1</sub>/r si reparte todo y ya no crece. Siempre con el dividendo del año T + 1.
+    <div class="f"><span class="id">F6</span> P<sub>0</sub> = Σ DIV<sub>t</sub>/(1 + r)<sup>t</sup> + P<sub>T</sub>/(1 + r)<sup>T</sup></div></li>
+   <li><b>Por VAOC.</b> Cada reinversión es un proyecto perpetuo. Después usas <span class="ref">F5</span>.
+    <div class="f"><span class="id">F7</span> VAN<sub>t</sub> = −I<sub>t</sub> + ROE·I<sub>t</sub>/r &nbsp;&nbsp; VAOC = Σ VAN<sub>t</sub>/(1 + r)<sup>t</sup></div></li>
+   <li><b>Comprueba</b> que los dos métodos dan lo mismo y <b>comenta</b> con la regla ROE frente a r.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 16).</b> BPA<sub>1</sub> = 0,14·65 = 9,10; g = 7 % dos años y 3,45 % después. DIV: 4,55; 4,87; 7,29. P<sub>2</sub> = 7,293/(0,115 − 0,0345) = 90,60. P<sub>0</sub> = 4,55/1,115 + (4,87 + 90,60)/1,115<sup>2</sup> = 80,87 €. Por VAOC: VAN<sub>1</sub> = −4,55 + 0,637/0,115 = 0,99 y VAN<sub>2</sub> = 1,06, VAOC = 1,74 y 9,10/0,115 + 1,74 = 80,87 €.</div>
+  <div class="ojo"><b>Ojo:</b><ul>
+   <li>El ROE nuevo se aplica <b>solo a las reinversiones nuevas</b>; lo ya invertido sigue rindiendo igual.</li>
+   <li>P<sub>T</sub> se descuenta <b>T</b> años, no T + 1.</li>
+  </ul></div>
+ </section>
+
+ <!-- 4 -->
+ <section class="t" id="s4">
+  <h2><span class="n">4</span>VAOC con reinversiones puntuales</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 2 · Ejercicio 17 (parcial de noviembre de 2025; ordinaria 2023-24)</p>
+  <h3>Cómo reconocerlo</h3>
+  <p>«En el año 2 invertirá el 60 % de sus beneficios con un ROE del 6 % <b>durante 3 años</b>». Son proyectos sueltos, no un crecimiento constante.</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>Capital</b> = porcentaje × BPA <b>de ese año</b> (con los flujos de proyectos anteriores ya sumados). <b>Flujo</b> = ROE × capital.</li>
+   <li><b>VAN de cada proyecto.</b> Si es perpetuo, <span class="ref">F7</span>. Si dura n años, cambia «÷ r» por «× renta»:
+    <div class="f"><span class="id">F8</span> a(n; r) = [1 − (1 + r)<sup>−n</sup>]/r <span class="nm">(VA de n pagos de 1 €)</span></div></li>
+   <li><b>Trae cada VAN a hoy</b> desde su año, suma (VAOC) y añade BPA<sub>1</sub>/r.</li>
+   <li><b>Recomendación:</b> VAOC &gt; 0, sí; VAOC &lt; 0, mejor repartir el dividendo.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 17).</b> BPA 15 y r = 5,5 %. Año 2: capital 9, flujo 0,54, VAN = −9 + 0,54·2,6979 = −7,54. Año 3: BPA 15,54, capital 7,77, flujo 0,5439, VAN = −6,30. VAOC = −7,54/1,055<sup>2</sup> − 6,30/1,055<sup>3</sup> = −12,14. P<sub>0</sub> = 272,73 − 12,14 = 260,58 €: no se recomienda.</div>
+  <div class="ojo"><b>Ojo:</b> un proyecto de pocos años puede destruir valor <b>aunque ROE &gt; r</b>, porque no se recupera el capital. <b>Variante, concesiones:</b> VAOC = VA de los beneficios de la concesión − VA de las inversiones, todo por acción.</div>
+ </section>
+
+ <!-- 5 -->
+ <section class="t" id="s5">
+  <h2><span class="n">5</span>Bonos</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 2 · Ejercicio 18 (FICO, octubre de 2018)</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li>Si no te dan el nominal, supón 1.000 € y escríbelo. <b>Cupón en euros</b> C = tipo del cupón × nominal.</li>
+   <li><b>Precio</b>, descontando al tipo <b>de mercado</b>. Si es perpetuo, <span class="ref">F4</span>; si es cupón cero, solo el nominal.
+    <div class="f"><span class="id">F9</span> P<sub>0</sub> = C·a(n; r) + N/(1 + r)<sup>n</sup></div></li>
+   <li><b>Si lo mantiene hasta el final:</b> su rentabilidad es el tipo de mercado del día que compró.</li>
+   <li><b>Si vende antes:</b> precio de venta con los años que <b>quedan</b> y el tipo de <b>ese momento</b>.
+    <div class="f"><span class="id">F10</span> rentabilidad de un año = (C + P<sub>1</sub>)/P<sub>0</sub> − 1</div></li>
+   <li><b>Si vende unos y guarda otros:</b> suma todos los flujos por años y saca <b>una sola</b> TIR. No hagas la media.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 18).</b> Cupón 0,50; P<sub>0</sub> = 997,61 al 0,13 %. Al año, con el tipo al 0,10 %: P<sub>1</sub> = 999,00 y rentabilidad (0,50 + 999,00)/997,61 − 1 = 0,19 %.</div>
+  <div class="ojo"><b>Ojo / teoría que cae:</b> si el tipo sube, el precio baja. Cupón &lt; tipo: bajo la par. Los bonos largos y de cupón bajo son los más sensibles.</div>
+ </section>
+
+ <!-- 6 -->
+ <section class="t" id="s6">
+  <h2><span class="n">6</span>VAN, TIR, plazo de recuperación e inflación</h2>
+  <p class="src"><span class="cae">Cae en el test</span> Tema 3 · Ejercicio 19 (test oficial; parcial 2025)</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>TIR:</b> la tasa que hace cero el VAN. Se acepta si TIR &gt; r. Con dos o más flujos, prueba dos tasas e interpola.
+    <div class="f"><span class="id">F11</span> 0 = −C<sub>0</sub> + Σ C<sub>t</sub>/(1 + TIR)<sup>t</sup> <span class="nm">· un solo flujo: TIR = C<sub>1</sub>/C<sub>0</sub> − 1 · interpolar: TIR ≈ r<sub>1</sub> + (r<sub>2</sub> − r<sub>1</sub>)·VAN<sub>1</sub>/(VAN<sub>1</sub> − VAN<sub>2</sub>)</span></div></li>
+   <li><b>Proyectos excluyentes:</b> manda el VAN. Con la TIR, calcula la del proyecto <b>incremental</b> (B − A): si supera r, elige el grande.</li>
+   <li><b>Plazo de recuperación:</b> suma flujos hasta cubrir C<sub>0</sub>; el último año, interpola: lo que falta/flujo de ese año. El descontado usa valores actuales.</li>
+   <li><b>Inflación (π):</b> flujos reales con tasa real, nominales con nominal.
+    <div class="f"><span class="id">F12</span> 1 + r<sub>real</sub> = (1 + r<sub>nominal</sub>)/(1 + π)</div></li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 19).</b> A (−1.000; 1.200): VAN 90,91, TIR 20 %. B (−2.000; 2.360): VAN 145,45, TIR 18 %. B − A: −1.000; 1.160, TIR 16 % &gt; 10 %: se elige B. Inflación: 1,133/1,03 = 1,10, tasa real 10 %.</div>
+  <div class="ojo"><b>Ojo / defectos de la TIR:</b> ignora el tamaño, puede haber varias o ninguna si los flujos cambian de signo más de una vez, y supone que reinviertes a la propia TIR.</div>
+ </section>
+
+ <!-- 7 -->
+ <section class="t" id="s7">
+  <h2><span class="n">7</span>Proyecto completo: BAIT, flujos, valor residual y VAN</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 4 · Ejercicios 20 (BOPT, ordinaria 2025), 21 (FICO 2026) y 13 (Galatino)</p>
+  <h3>Datos que sacas del texto</h3>
+  <p>Activo, vida <b>fiscal</b> y valor residual contable; vida del proyecto; FM inicial y % sobre ventas (o activo y pasivo corriente); ingresos y costes; precio de venta final y % del FM que se recupera; gastos iniciales; t; préstamo y reparto de dividendos.</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>Amortización</b> y valor neto contable al final: VNC = coste − años del proyecto·CAF. Los terrenos no se amortizan.
+    <div class="f"><span class="id">F13</span> CAF = (coste − valor residual contable)/vida fiscal</div></li>
+   <li><b>Tabla del FM:</b> saldo de cada año y variación. FM = activo corriente operativo − pasivo corriente operativo.</li>
+   <li><b>Cuenta de resultados</b>, solo si la piden. El último año suma la plusvalía del activo y resta la pérdida del FM. Dividendo = reparto·BN.
+    <div class="f"><span class="id">F14</span> BAIT = Ingresos − Costes − CAF &nbsp;&nbsp; BN = (BAIT − intereses)·(1 − t)</div></li>
+   <li><b>Inversión inicial</b> = activos + FM inicial + gastos deducibles·(1 − t).</li>
+   <li><b>Flujo de cada año</b>, sin intereses:
+    <div class="f"><span class="id">F15</span> FNC<sub>t</sub> = (Ingresos − Costes)·(1 − t) + CAF·t − ΔFM<sub>t</sub></div></li>
+   <li><b>Valor residual</b> de cada activo, en el año en que se vende. FM: lo que cobras + t·lo que pierdes.
+    <div class="f"><span class="id">F16</span> VR = Precio − (Precio − VNC)·t <span class="nm">(si vendes con pérdida, el impuesto se suma)</span></div></li>
+   <li><b>VAN</b> con <span class="ref">F1</span>. Pon las inversiones intermedias (un solar en el año 3) en su año. Termina: «VAN &gt; 0, se acepta».</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 20).</b> CAF = (18.250 − 750)/7 = 2.500; VNC<sub>5</sub> = 5.750. FM: 600 → 714. BAIT = 17.850 − 13.387,50 − 2.500 = 1.962,50; BN = (1.962,50 − 659,75)·0,75 = 977,06. C<sub>0</sub> = 18.850. FNC<sub>1</sub> = 3.346,88 + 625 − 114 = 3.857,88 y después 3.971,88. VR activo = 8.500 − 2.750·0,25 = 7.812,50; FM = 428,40 + 71,40 = 499,80. VAN al 9 % = 1.676,99.<br><b>Con CMPC (ej. 13).</b> D/V = préstamo/C<sub>0</sub> = 80.250/216.500 = 37,07 %, CMPC = 8,78 % y VAN = 73.282,26.</div>
+  <div class="ojo"><b>Ojo:</b><ul>
+   <li>Los intereses van en el BN y en el dividendo, <b>nunca</b> en el flujo: ya están en la tasa.</li>
+   <li>Si vendes un activo a mitad del proyecto, desde el año siguiente baja la amortización.</li>
+   <li>Si suben los clientes o las existencias, el FM sube y el flujo baja. Si suben los proveedores, al revés.</li>
+  </ul></div>
+ </section>
+
+ <!-- 8 -->
+ <section class="t" id="s8">
+  <h2><span class="n">8</span>Proyecto incremental: canibalización y coste de oportunidad</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 4 · Ejercicios 22 (tienda online, parcial 2016) y 26 (conservas)</p>
+  <h3>Qué entra y qué no</h3>
+  <div class="scroll"><table>
+   <tr><th>Entra</th><th>No entra</th></tr>
+   <tr><td>Ventas que el proyecto quita a otros productos (se restan)</td><td>Costes hundidos: estudios ya pagados</td></tr>
+   <tr><td>Alquiler o venta a los que renuncias por usar algo tuyo</td><td>Intereses, devolución del préstamo y dividendos</td></tr>
+   <tr><td>Variación del FM que causa el proyecto</td><td>Ingresos, costes y activos que siguen igual</td></tr>
+  </table></div>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li>Pregúntate por cada dato: <b>«¿pasaría igual si no hago el proyecto?»</b> Si es que sí, fuera.</li>
+   <li>Con lo que queda, sigue los pasos del tipo 7.</li>
+   <li><b>Terreno propio:</b> su coste es lo que cobrarías al venderlo, neto de impuestos <span class="ref">(F16)</span>. <b>Nave propia:</b> resta cada año el alquiler perdido.</li>
+   <li><b>FM que no se recupera:</b> no cobras nada, pero ahorras FM·t.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 22).</b> Ventas incrementales: 20.000 − 10.000 = 10.000; 11.000; 12.050. C<sub>0</sub> = 10.000 + 2.500 + 2.000·0,75 = 14.000. Flujos 8.000; 8.750; 8.287,50 + 1.937,50. VAN al 5 % = 10.388,30.</div>
+ </section>
+
+ <!-- 9 -->
+ <section class="t" id="s9">
+  <h2><span class="n">9</span>Renovar un equipo o cerrar el negocio</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 4 · Ejercicios 23 (febrero de 2012 y julio de 2020) y 28 (Sr. Tired)</p>
+  <h3>Pasos para renovar</h3>
+  <ol class="steps">
+   <li><b>Horizonte:</b> la vida que le queda al equipo viejo.</li>
+   <li><b>Inversión y amortización incrementales:</b>
+    <div class="f"><span class="id">F17</span> C<sub>0</sub> = coste nuevo − cobro neto por el viejo &nbsp;&nbsp; ΔCAF = CAF<sub>nuevo</sub> − CAF<sub>viejo</sub></div>
+    El cobro neto del viejo sale de <span class="ref">F16</span>.</li>
+   <li><b>Flujo</b> = (más ventas + ahorros − más costes)·(1 − t) + ΔCAF·t. VAN incremental &gt; 0: se renueva.</li>
+  </ol>
+  <h3>Continuar o cerrar</h3>
+  <p>Calcula los flujos de cada alternativa y compara los VAN. Al cerrar, cada activo se vende neto de impuestos y los despidos cuestan importe·(1 − t).</p>
+  <div class="ej"><b>Ejemplo (ej. 23).</b> VNC viejo = 90.000 − 4·10.000 = 50.000 = precio de venta, sin impuesto. C<sub>0</sub> = 120.000 − 50.000 = 70.000. ΔCAF = 24.000 − 10.000 = 14.000. Flujo = 100.000·0,70 + 14.000·0,30 = 74.200. VAN = −70.000 + 74.200·3,6048 = 197.474,39.</div>
+  <div class="ojo"><b>Ojo:</b> la trampa es usar la amortización entera del nuevo. Y si las dos alternativas tienen distinto riesgo, no deben llevar la misma tasa.</div>
+ </section>
+
+ <!-- 10 -->
+ <section class="t" id="s10">
+  <h2><span class="n">10</span>Coste anual equivalente (CAE) y demanda estacional</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 4 · Ejercicios 24 (LED, parcial 2018-19) y 29 (copiadoras)</p>
+  <h3>Cómo reconocerlo</h3>
+  <p>Dos equipos que hacen lo mismo, duran <b>distinto</b> y se van a reponer. Solo te dan costes.</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li>¿Costes en euros de hoy? Usa la tasa real <span class="ref">(F12)</span>.</li>
+   <li>VA de los costes de cada equipo en <b>su propia vida</b>: compra + coste anual·a(n; r).</li>
+   <li><b>Pásalo a cuota anual</b> y elige la menor. Con ingresos, divide el VAN y elige la mayor.
+    <div class="f"><span class="id">F18</span> CAE = VA de los costes/a(n; r)</div></li>
+   <li><b>Demanda estacional, vida indefinida:</b> compara no cambiar, cambiar una o cambiar todas. VA = inversión + coste anual/r. La nueva trabaja a pleno rendimiento y la vieja cubre los picos.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 24).</b> Tasa real 4 %. LED: 3,60 + 2·7,4353 = 18,47 y CAE = 18,47/7,4353 = 2,48. Convencional: 0,60 + 7/1,04 = 7,33 y CAE = 7,33·1,04 = 7,62. Gana la LED.</div>
+ </section>
+
+ <!-- 11 -->
+ <section class="t" id="s11">
+  <h2><span class="n">11</span>Punto muerto: cantidad mínima</h2>
+  <p class="src"><span class="cae">Solo en la relación</span> Tema 4 · Ejercicio 25 (problema 16)</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li>Quita la amortización de los costes fijos si viene incluida.</li>
+   <li><b>Flujo anual que hace el VAN cero:</b>
+    <div class="f"><span class="id">F19</span> FNC necesario = C<sub>0</sub>/a(n; r)</div></li>
+   <li>Iguálalo a [(precio − coste variable)·X − costes fijos pagados]·(1 − t) + CAF·t y despeja X.</li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 25).</b> 800.000/6,7101 = 119.223,59 = (5,50·X − 70.000)·0,65 + 28.000. X = 38.244 bombillas (la solución oficial redondea a 38.243).</div>
+ </section>
+
+ <!-- 12 -->
+ <section class="t" id="s12">
+  <h2><span class="n">12</span>Flujos a partir del balance proyectado</h2>
+  <p class="src"><span class="cae">Solo en la relación</span> Tema 4 · Ejercicio 27 (problema 18)</p>
+  <h3>Pasos</h3>
+  <ol class="steps">
+   <li><b>Inversión del año</b> = activo fijo <b>bruto</b> de ahora − el de antes. Se amortiza desde el año siguiente.</li>
+   <li><b>FM</b> del balance: circulante operativo del activo menos el del pasivo.</li>
+   <li><b>Intereses</b> = tipo × deuda a <b>principio</b> de año. Solo para el BN.</li>
+   <li><b>Flujo total</b> = <span class="ref">F15</span> − inversión del año.</li>
+   <li><b>Plazos de cobro o pago:</b>
+    <div class="f"><span class="id">F20</span> saldo de clientes = ventas·días/360 <span class="nm">(proveedores: compras·días/360)</span></div></li>
+  </ol>
+  <div class="ej"><b>Ejemplo (ej. 27).</b> Inversiones 200, 269 y 701; CAF 20 y 46,90; FM 0, 100 y 200. Flujos: −200; 326 − 269 = 57; 754,07 − 701 = 53,07. VAN al 10 % = −104,32. Cobrar en 60 días en vez de 75, con ventas de 90.000: FM −3.750 y tesorería +3.750.</div>
+ </section>
+
+ <h2 class="parte">Segunda parte: temas 5 a 8</h2>
+
+ <section class="t" id="s13">
+  <h2><span class="n">13</span>Cartera de 2 títulos, apalancada y de mínimo riesgo</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 5 · Ejercicios 1 (Repsol-Endesa) y 2 (frontera)</p>
   <h3>Cómo reconocerlo</h3>
   <p>Dos acciones con E, σ y ρ. Te piden rentabilidad y riesgo de la cartera, endeudarse o prestar a r<sub>f</sub>, o la combinación de mínimo riesgo.</p>
   <h3>Datos que sacas del texto</h3>
@@ -113,17 +397,17 @@
   <h3>Pasos</h3>
   <ol class="steps">
    <li><b>Pesos</b> según el dinero invertido en cada título.
-    <div class="f"><span class="id">F1</span> x<sub>i</sub> = n<sub>i</sub>·P<sub>i</sub> / Σ(n·P)</div></li>
+    <div class="f"><span class="id">F21</span> x<sub>i</sub> = n<sub>i</sub>·P<sub>i</sub> / Σ(n·P)</div></li>
    <li><b>Rentabilidad</b> de la cartera: media ponderada.
-    <div class="f"><span class="id">F2</span> E(R<sub>P</sub>) = Σ x<sub>i</sub>·E(R<sub>i</sub>)</div></li>
+    <div class="f"><span class="id">F22</span> E(R<sub>P</sub>) = Σ x<sub>i</sub>·E(R<sub>i</sub>)</div></li>
    <li><b>Covarianza</b>, si no te la dan.
-    <div class="f"><span class="id">F3</span> Cov<sub>AB</sub> = ρ<sub>AB</sub>·σ<sub>A</sub>·σ<sub>B</sub></div></li>
+    <div class="f"><span class="id">F23</span> Cov<sub>AB</sub> = ρ<sub>AB</sub>·σ<sub>A</sub>·σ<sub>B</sub></div></li>
    <li><b>Riesgo</b>: primero la varianza y después la raíz.
-    <div class="f"><span class="id">F4</span> σ<sub>P</sub><sup>2</sup> = x<sub>A</sub><sup>2</sup>σ<sub>A</sub><sup>2</sup> + x<sub>B</sub><sup>2</sup>σ<sub>B</sub><sup>2</sup> + 2·x<sub>A</sub>·x<sub>B</sub>·Cov<sub>AB</sub> <span class="nm">→ σ<sub>P</sub> = √σ<sub>P</sub><sup>2</sup></span></div></li>
+    <div class="f"><span class="id">F24</span> σ<sub>P</sub><sup>2</sup> = x<sub>A</sub><sup>2</sup>σ<sub>A</sub><sup>2</sup> + x<sub>B</sub><sup>2</sup>σ<sub>B</sub><sup>2</sup> + 2·x<sub>A</sub>·x<sub>B</sub>·Cov<sub>AB</sub> <span class="nm">→ σ<sub>P</sub> = √σ<sub>P</sub><sup>2</sup></span></div></li>
    <li><b>Endeudarse o prestar a r<sub>f</sub></b> (cartera mixta). x es el dinero que acaba en la cartera de riesgo dividido entre tu dinero propio. Si te endeudas un 50 % de tu presupuesto, x = 1,5 y en r<sub>f</sub> pones 1 − x = −0,5. El activo libre tiene σ = 0 y covarianza 0, por eso el riesgo es lineal.
-    <div class="f"><span class="id">F5</span> E = x·E(R<sub>S</sub>) + (1 − x)·r<sub>f</sub> &nbsp;&nbsp; σ = x·σ<sub>S</sub></div></li>
-   <li><b>Mínimo riesgo</b>: el peso de A que hace mínima la varianza. Después aplicas F2 y F4 con esos pesos.
-    <div class="f"><span class="id">F6</span> x<sub>A</sub>* = (σ<sub>B</sub><sup>2</sup> − Cov<sub>AB</sub>) / (σ<sub>A</sub><sup>2</sup> + σ<sub>B</sub><sup>2</sup> − 2·Cov<sub>AB</sub>) &nbsp;&nbsp; x<sub>B</sub>* = 1 − x<sub>A</sub>* <span class="nm">· si ρ = −1: x<sub>A</sub>* = σ<sub>B</sub>/(σ<sub>A</sub>+σ<sub>B</sub>) y σ = 0</span></div></li>
+    <div class="f"><span class="id">F25</span> E = x·E(R<sub>S</sub>) + (1 − x)·r<sub>f</sub> &nbsp;&nbsp; σ = x·σ<sub>S</sub></div></li>
+   <li><b>Mínimo riesgo</b>: el peso de A que hace mínima la varianza. Después aplicas F22 y F24 con esos pesos.
+    <div class="f"><span class="id">F26</span> x<sub>A</sub>* = (σ<sub>B</sub><sup>2</sup> − Cov<sub>AB</sub>) / (σ<sub>A</sub><sup>2</sup> + σ<sub>B</sub><sup>2</sup> − 2·Cov<sub>AB</sub>) &nbsp;&nbsp; x<sub>B</sub>* = 1 − x<sub>A</sub>* <span class="nm">· si ρ = −1: x<sub>A</sub>* = σ<sub>B</sub>/(σ<sub>A</sub>+σ<sub>B</sub>) y σ = 0</span></div></li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 1).</b> 50·15 = 750 y 50·10 = 500, sobre 1.250: pesos 60 % y 40 %. E = 0,6·10 + 0,4·5 = 8 %. Cov = 0,5·25·15 = 187,5. σ<sup>2</sup> = 0,36·625 + 0,16·225 + 2·0,6·0,4·187,5 = 225 + 36 + 90 = 351, así que σ = 18,73 %. Endeudarse un 50 %: pide 625, invierte 1.875, x = 1,5, E = 1,5·8 − 0,5·3 = 10,5 % y σ = 1,5·18,73 = 28,10 %. Mínimo riesgo: (225 − 187,5)/(625 + 225 − 375) = 7,89 % en Repsol.</div>
   <div class="ojo"><b>Ojo / teoría que cae:</b><ul>
@@ -133,19 +417,18 @@
   </ul></div>
  </section>
 
- <!-- 2 -->
- <section class="t" id="t2">
-  <h2><span class="n">2</span>Cartera de N títulos</h2>
-  <p class="src">Tema 5 · Ejercicio 3 (OHL, Santander, BBVA)</p>
+ <section class="t" id="s14">
+  <h2><span class="n">14</span>Cartera de N títulos</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 5 · Ejercicio 3 (OHL, Santander, BBVA)</p>
   <h3>Cómo reconocerlo</h3>
   <p>Tres o más acciones con una correlación por cada pareja.</p>
   <h3>Pasos</h3>
   <ol class="steps">
-   <li>Pesos <span class="ref">(F1)</span>, rentabilidad <span class="ref">(F2)</span> y covarianzas de cada pareja <span class="ref">(F3)</span>.</li>
+   <li>Pesos <span class="ref">(F21)</span>, rentabilidad <span class="ref">(F22)</span> y covarianzas de cada pareja <span class="ref">(F23)</span>.</li>
    <li><b>Riesgo</b>: un término al cuadrado por título y un término cruzado por cada pareja. Con 3 títulos son 3 cuadrados y 3 parejas (AB, AC, BC).
-    <div class="f"><span class="id">F7</span> σ<sub>P</sub><sup>2</sup> = Σ x<sub>i</sub><sup>2</sup>σ<sub>i</sub><sup>2</sup> + 2·Σ<sub>i&lt;j</sub> x<sub>i</sub>·x<sub>j</sub>·Cov<sub>ij</sub></div></li>
+    <div class="f"><span class="id">F27</span> σ<sub>P</sub><sup>2</sup> = Σ x<sub>i</sub><sup>2</sup>σ<sub>i</sub><sup>2</sup> + 2·Σ<sub>i&lt;j</sub> x<sub>i</sub>·x<sub>j</sub>·Cov<sub>ij</sub></div></li>
    <li>Si <b>vende un título</b>: recalcula el valor y los pesos solo con lo que queda, y repite.</li>
-   <li>Si <b>se endeuda</b> después: cartera mixta <span class="ref">(F5)</span>.</li>
+   <li>Si <b>se endeuda</b> después: cartera mixta <span class="ref">(F25)</span>.</li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 3).</b> Pesos 61,81 %, 19,00 % y 19,19 %. E = 7,93 % y σ = 28,85 %. Al vender OHL, σ sube a 32,64 %. Si se endeuda el 100 %, x = 2: E = 2·4,175 − 1·4,5 = 3,85 % y σ = 65,28 %.</div>
   <div class="ojo"><b>Ojo / teoría que cae:</b><ul>
@@ -154,24 +437,23 @@
   </ul></div>
  </section>
 
- <!-- 3 -->
- <section class="t" id="t3">
-  <h2><span class="n">3</span>CAPM, SML y valoración de títulos</h2>
-  <p class="src">Tema 5 · Ejercicio 4 (mercado e Inversiones Gama)</p>
+ <section class="t" id="s15">
+  <h2><span class="n">15</span>CAPM, SML y valoración de títulos</h2>
+  <p class="src"><span class="cae hot">Cae mucho</span> Tema 5 · Ejercicio 4 (mercado e Inversiones Gama)</p>
   <h3>Cómo reconocerlo</h3>
   <p>Aparecen betas, R<sub>M</sub> y r<sub>f</sub>. Te preguntan si un título está bien valorado, la β de una cartera o una cartera mixta con una rentabilidad objetivo.</p>
   <h3>Pasos</h3>
   <ol class="steps">
    <li><b>Rentabilidad exigida</b> a cada título:
-    <div class="f"><span class="id">F8</span> E(R<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>·(R<sub>M</sub> − r<sub>f</sub>)</div>
-    Si falta r<sub>f</sub>, usa un título «en equilibrio»: su rentabilidad cumple F8, así que la despejas.</li>
+    <div class="f"><span class="id">F28</span> E(R<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>·(R<sub>M</sub> − r<sub>f</sub>)</div>
+    Si falta r<sub>f</sub>, usa un título «en equilibrio»: su rentabilidad cumple F28, así que la despejas.</li>
    <li><b>Compara</b> la rentabilidad que ofrece con la que exige el CAPM:
     <ul><li>Ofrece <b>más</b> de lo exigido: <b>infravalorada</b> (barata, comprar; su precio subirá).</li>
     <li>Ofrece <b>menos</b> de lo exigido: <b>sobrevalorada</b> (cara, vender).</li></ul></li>
    <li><b>Beta de una cartera</b> y cuánto riesgo sistemático aporta cada título:
-    <div class="f"><span class="id">F9</span> β<sub>P</sub> = Σ x<sub>i</sub>·β<sub>i</sub> &nbsp;&nbsp; <span class="nm">aportación de i = x<sub>i</sub>·β<sub>i</sub> / β<sub>P</sub></span></div></li>
+    <div class="f"><span class="id">F29</span> β<sub>P</sub> = Σ x<sub>i</sub>·β<sub>i</sub> &nbsp;&nbsp; <span class="nm">aportación de i = x<sub>i</sub>·β<sub>i</sub> / β<sub>P</sub></span></div></li>
    <li><b>Tipo de cartera</b>: β &gt; 1 agresiva, β &lt; 1 defensiva, β = 1 como el mercado, β = 0 sin riesgo sistemático.</li>
-   <li><b>Cartera mixta (r<sub>f</sub> + mercado) con rentabilidad objetivo</b>: es F5 con S = M. Despejas x = (E objetivo − r<sub>f</sub>)/(R<sub>M</sub> − r<sub>f</sub>) y σ = x·σ<sub>M</sub>. Si x &gt; 1, se endeuda.</li>
+   <li><b>Cartera mixta (r<sub>f</sub> + mercado) con rentabilidad objetivo</b>: es F25 con S = M. Despejas x = (E objetivo − r<sub>f</sub>)/(R<sub>M</sub> − r<sub>f</sub>) y σ = x·σ<sub>M</sub>. Si x &gt; 1, se endeuda.</li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 4).</b> A está en equilibrio: 20 = r<sub>f</sub> + 1,5·(15 − r<sub>f</sub>), así que r<sub>f</sub> = 5 % y la prima es 10 %. B exige 5 + 2·10 = 25 % y ofrece 22 %: sobrevalorada. D: 10 = 5 + β·10, β = 0,5, defensiva. Mixta al 20 %: x = (20 − 5)/10 = 1,5 (−50 % en r<sub>f</sub>) y σ = 1,5·4 = 6 %. Gama: β<sub>P</sub> = 0,4·1,2 + 0,3·0,9 + 0,3·0,7 = 0,96; A aporta 0,48/0,96 = 50 %.</div>
   <div class="ojo"><b>Ojo / teoría que cae:</b><ul>
@@ -180,57 +462,51 @@
   </ul></div>
  </section>
 
- <!-- 4 -->
- <section class="t" id="t4">
-  <h2><span class="n">4</span>Estructura de capital, betas y cambio de deuda</h2>
-  <p class="src">Tema 6 · Ejercicio 5 (problemas 42, 44 y 45)</p>
+ <section class="t" id="s16">
+  <h2><span class="n">16</span>Estructura de capital, betas y cambio de deuda</h2>
+  <p class="src"><span class="cae">Cae en el test</span> Tema 6 · Ejercicio 5 (problemas 42, 44 y 45)</p>
   <h3>Cómo reconocerlo</h3>
   <p>Te dan deuda y fondos propios (o D/V), β<sub>D</sub> y β<sub>E</sub>, o r<sub>D</sub> y r<sub>E</sub>, y te piden r<sub>A</sub>, β<sub>A</sub> o qué pasa si cambia la deuda.</p>
   <h3>Pasos</h3>
   <ol class="steps">
-   <li>Si te dan betas, saca r<sub>D</sub> y r<sub>E</sub> con el CAPM <span class="ref">(F8)</span>. Si te dan rentabilidades, despeja las betas con F8.</li>
+   <li>Si te dan betas, saca r<sub>D</sub> y r<sub>E</sub> con el CAPM <span class="ref">(F28)</span>. Si te dan rentabilidades, despeja las betas con F28.</li>
    <li>Si te dan D/E, pásalo a pesos:
-    <div class="f"><span class="id">F10</span> D/V = (D/E)/(1 + D/E) &nbsp;&nbsp; E/V = 1 − D/V</div></li>
+    <div class="f"><span class="id">F30</span> D/V = (D/E)/(1 + D/E) &nbsp;&nbsp; E/V = 1 − D/V</div></li>
    <li><b>Rentabilidad y beta de los activos</b>: media ponderada de deuda y acciones (sin impuestos).
-    <div class="f"><span class="id">F11</span> r<sub>A</sub> = (D/V)·r<sub>D</sub> + (E/V)·r<sub>E</sub></div>
-    <div class="f"><span class="id">F12</span> β<sub>A</sub> = (D/V)·β<sub>D</sub> + (E/V)·β<sub>E</sub></div></li>
+    <div class="f"><span class="id">F31</span> r<sub>A</sub> = (D/V)·r<sub>D</sub> + (E/V)·r<sub>E</sub></div>
+    <div class="f"><span class="id">F32</span> β<sub>A</sub> = (D/V)·β<sub>D</sub> + (E/V)·β<sub>E</sub></div></li>
    <li><b>Si cambia la deuda</b> (MM sin impuestos): r<sub>A</sub> y β<sub>A</sub> <b>no cambian</b>, porque dependen del negocio. Recalcula D y E, la nueva r<sub>D</sub> si cambia β<sub>D</sub>, y la nueva r<sub>E</sub>:
-    <div class="f"><span class="id">F13</span> r<sub>E</sub> = r<sub>A</sub> + (D/E)·(r<sub>A</sub> − r<sub>D</sub>) <span class="nm">(MM II)</span></div></li>
+    <div class="f"><span class="id">F33</span> r<sub>E</sub> = r<sub>A</sub> + (D/E)·(r<sub>A</sub> − r<sub>D</sub>) <span class="nm">(MM II)</span></div></li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 5).</b> Parte 1: r<sub>E</sub> = 10 + 1,5·8 = 22 %; 12 = 10 + β<sub>D</sub>·8, β<sub>D</sub> = 0,25; r<sub>A</sub> = 0,5·12 + 0,5·22 = 17 % y β<sub>A</sub> = 0,875. Parte 2: r<sub>D</sub> = 4 + 0,3·12 = 7,6 % y r<sub>E</sub> = 36,4 %. Tras el cambio, D = 165 y E = 135: r<sub>D</sub> = 4 + 0,4·12 = 8,8 % y r<sub>E</sub> = 22 + (165/135)·(22 − 8,8) = 38,13 %.</div>
   <div class="ojo"><b>Ojo / teoría que cae:</b> más deuda sube r<sub>E</sub> y β<sub>E</sub> (más riesgo financiero para el accionista), pero r<sub>A</sub> sigue igual si no hay impuestos.</div>
  </section>
 
- <!-- 5 -->
- <section class="t" id="t5">
-  <h2><span class="n">5</span>Tasa de un proyecto de otro sector (comparables)</h2>
-  <p class="src">Tema 6 · Ejercicio 6 (calderas)</p>
+ <section class="t" id="s17">
+  <h2><span class="n">17</span>Tasa de un proyecto de otro sector (comparables)</h2>
+  <p class="src"><span class="cae">Solo en la relación</span> Tema 6 · Ejercicio 6 (calderas)</p>
   <h3>Cómo reconocerlo</h3>
   <p>El proyecto es de un negocio distinto al de la empresa. Te dan la β media de las acciones de empresas de ese sector y su D/E.</p>
   <h3>Pasos</h3>
   <ol class="steps">
-   <li><b>Desapalanca</b> la β del sector con la D/E del sector (no la tuya). Es F12 con β<sub>D</sub> = 0:
-    <div class="f"><span class="id">F14</span> β<sub>A</sub> = β<sub>E</sub>/(1 + D/E) &nbsp;&nbsp; β<sub>E</sub> = β<sub>A</sub>·(1 + D/E) <span class="nm">(si β<sub>D</sub> = 0)</span></div></li>
-   <li>Con β<sub>A</sub> y el CAPM <span class="ref">(F8)</span> sacas <b>r<sub>A</sub>, la tasa del proyecto</b>.</li>
-   <li>Si te piden r<sub>E</sub> de tu empresa, <b>re-apalanca</b> con F14 y <b>tu</b> D/E, y aplica F8.</li>
+   <li><b>Desapalanca</b> la β del sector con la D/E del sector (no la tuya). Es F32 con β<sub>D</sub> = 0:
+    <div class="f"><span class="id">F34</span> β<sub>A</sub> = β<sub>E</sub>/(1 + D/E) &nbsp;&nbsp; β<sub>E</sub> = β<sub>A</sub>·(1 + D/E) <span class="nm">(si β<sub>D</sub> = 0)</span></div></li>
+   <li>Con β<sub>A</sub> y el CAPM <span class="ref">(F28)</span> sacas <b>r<sub>A</sub>, la tasa del proyecto</b>.</li>
+   <li>Si te piden r<sub>E</sub> de tu empresa, <b>re-apalanca</b> con F34 y <b>tu</b> D/E, y aplica F28.</li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 6).</b> β<sub>A</sub> = 1,6/1,4 = 1,1429 y r<sub>A</sub> = 5 + 1,1429·10 = 16,43 %. Con la D/E de X: β<sub>E</sub> = 1,1429·1,3 = 1,4857 y r<sub>E</sub> = 19,86 %.</div>
   <div class="ojo"><b>Ojo:</b> no uses la β de tu empresa (es otro negocio) ni la β del sector sin desapalancar. Si los comparables tuvieran β<sub>D</sub> &gt; 0, la β<sub>A</sub> saldría mayor.</div>
  </section>
 
- <!-- 6 -->
- <section class="t" id="t6">
-  <h2><span class="n">6</span>Proyecto con fase piloto</h2>
-  <p class="src">Tema 6 · Ejercicio 7 (Starbucks, Vegetron)</p>
+ <section class="t" id="s18">
+  <h2><span class="n">18</span>Proyecto con fase piloto</h2>
+  <p class="src"><span class="cae">Solo en la relación</span> Tema 6 · Ejercicio 7 (Starbucks, Vegetron)</p>
   <h3>Cómo reconocerlo</h3>
   <p>Hay una prueba inicial con mucha incertidumbre (tasa alta), una probabilidad de éxito y, si sale bien, una expansión con riesgo normal.</p>
   <h3>Pasos (se valora hacia atrás)</h3>
   <ol class="steps">
-   <li><b>Tasa de la fase normal</b>: si la empresa no tiene deuda y te dan dividendos, usa Gordon:
-    <div class="f"><span class="id">F15</span> r = D<sub>1</sub>/P<sub>0</sub> + g <span class="nm">(rentabilidad por dividendo + crecimiento)</span></div></li>
-   <li><b>VAN de la expansión en la fecha en que se decide</b>, al final del piloto:
-    <div class="f"><span class="id">F16</span> VA de una perpetuidad = C/r <span class="nm">· si crece al ritmo g: C<sub>1</sub>/(r − g)</span></div>
-    <div class="f"><span class="id">F17</span> VAN = −I<sub>0</sub> + Σ C<sub>t</sub>/(1 + r)<sup>t</sup></div></li>
+   <li><b>Tasa de la fase normal</b>: si la empresa no tiene deuda y te dan dividendos, usa Gordon <span class="ref">(F3)</span>: r = rentabilidad por dividendo + crecimiento.</li>
+   <li><b>VAN de la expansión en la fecha en que se decide</b>, al final del piloto: −inversión + flujo anual/r, si es perpetuo <span class="ref">(F4)</span>.</li>
    <li><b>Trae el VAN a hoy</b> con la tasa alta del piloto: VAN hoy = −inversión del piloto + p(éxito)·VAN expansión/(1 + r<sub>piloto</sub>)<sup>n</sup>. Si fracasa se abandona, así que vale 0.</li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 7).</b> r = 1,47 + 5 = 6,47 %. VAN a 31/12/2012 = −10.000.000 + 1.000.000/0,0647 = 5.455.950,54. Hoy: −200.000 + 0,7·5.455.950,54/1,3<sup>3</sup> = 1.538.354,75 $.</div>
@@ -240,33 +516,31 @@
   </ul></div>
  </section>
 
- <!-- 7 -->
- <section class="t" id="t7">
-  <h2><span class="n">7</span>Equivalentes ciertos</h2>
-  <p class="src">Tema 6 · Ejercicio 8 (caso 3B y problemas 43 y 46)</p>
+ <section class="t" id="s19">
+  <h2><span class="n">19</span>Equivalentes ciertos</h2>
+  <p class="src"><span class="cae">Solo en la relación</span> Tema 6 · Ejercicio 8 (caso 3B y problemas 43 y 46)</p>
   <h3>Pasos</h3>
   <ol class="steps">
-   <li>Tasa del proyecto con F8 y β<sub>A</sub>. VA y VAN con F17.</li>
+   <li>Tasa del proyecto con F28 y β<sub>A</sub>. VA y VAN con F1.</li>
    <li><b>Coeficiente y equivalente cierto</b> de cada flujo. Es el flujo seguro que vale lo mismo que el arriesgado; se descuenta a r<sub>f</sub> y da el mismo VA.
-    <div class="f"><span class="id">F18</span> α<sub>t</sub> = [(1 + r<sub>f</sub>)/(1 + r)]<sup>t</sup> &nbsp;&nbsp; EC<sub>t</sub> = α<sub>t</sub>·C<sub>t</sub> &nbsp;&nbsp; VA = Σ EC<sub>t</sub>/(1 + r<sub>f</sub>)<sup>t</sup></div></li>
+    <div class="f"><span class="id">F35</span> α<sub>t</sub> = [(1 + r<sub>f</sub>)/(1 + r)]<sup>t</sup> &nbsp;&nbsp; EC<sub>t</sub> = α<sub>t</sub>·C<sub>t</sub> &nbsp;&nbsp; VA = Σ EC<sub>t</sub>/(1 + r<sub>f</sub>)<sup>t</sup></div></li>
    <li><b>Variación de α</b> cada año: (1 + r<sub>f</sub>)/(1 + r) − 1. Es siempre el mismo porcentaje.</li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 8).</b> r = 7 + 1,5·9 = 20,5 %, VA = 103,09 y VAN = 3,09. α<sub>1</sub> = 1,07/1,205 = 0,888, α<sub>2</sub> = 0,788 y α<sub>3</sub> = 0,700, así que EC<sub>1</sub> = 0,888·40 = 35,52. α cae un 11,2 % cada año.</div>
   <div class="ojo"><b>Ojo / teoría que cae:</b> usar una sola tasa para todo el proyecto supone que el riesgo <b>aumenta a ritmo constante</b> con el tiempo (α decrece geométricamente). Si el riesgo no evoluciona así, mejor usar equivalentes ciertos.</div>
  </section>
 
- <!-- 8 -->
- <section class="t" id="t8">
-  <h2><span class="n">8</span>Modigliani-Miller: arbitraje, impuestos y teorías</h2>
-  <p class="src">Tema 7 · Ejercicio 9 (problemas 49 a 55)</p>
+ <section class="t" id="s20">
+  <h2><span class="n">20</span>Modigliani-Miller: arbitraje, impuestos y teorías</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 7 · Ejercicio 9 (problemas 49 a 55)</p>
   <h3>Pasos</h3>
   <ol class="steps">
    <li><b>Valor sin impuestos</b>: la deuda no cambia el valor total. <b>Con impuestos</b> y deuda permanente, suma el VA del ahorro fiscal.
-    <div class="f"><span class="id">F19</span> V<sub>L</sub> = V<sub>U</sub> <span class="nm">(sin impuestos)</span> &nbsp;&nbsp; V<sub>L</sub> = V<sub>U</sub> + t·D <span class="nm">(con impuestos)</span> &nbsp;&nbsp; E<sub>L</sub> = V<sub>L</sub> − D</div></li>
+    <div class="f"><span class="id">F36</span> V<sub>L</sub> = V<sub>U</sub> <span class="nm">(sin impuestos)</span> &nbsp;&nbsp; V<sub>L</sub> = V<sub>U</sub> + t·D <span class="nm">(con impuestos)</span> &nbsp;&nbsp; E<sub>L</sub> = V<sub>L</sub> − D</div></li>
    <li><b>Arbitraje</b> (apalancamiento casero): tener el x % de la empresa sin deuda = tener el x % de las acciones <b>y</b> el x % de la deuda de la apalancada. Los flujos son idénticos.</li>
-   <li><b>Rentabilidades</b> (perpetuidad): r<sub>A</sub> = beneficio esperado/V y r<sub>E</sub> = (beneficio − intereses)/E. Comprueba con MM II <span class="ref">(F13)</span>.</li>
+   <li><b>Rentabilidades</b> (perpetuidad): r<sub>A</sub> = beneficio esperado/V y r<sub>E</sub> = (beneficio − intereses)/E. Comprueba con MM II <span class="ref">(F33)</span>.</li>
    <li><b>Ahorro fiscal</b> de la deuda:
-    <div class="f"><span class="id">F20</span> AF anual = t·intereses = t·r<sub>D</sub>·D <span class="nm">· deuda permanente: VA(AF) = t·r<sub>D</sub>·D/r<sub>D</sub> = t·D</span></div></li>
+    <div class="f"><span class="id">F37</span> AF anual = t·intereses = t·r<sub>D</sub>·D <span class="nm">· deuda permanente: VA(AF) = t·r<sub>D</sub>·D/r<sub>D</sub> = t·D</span></div></li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 9).</b> E<sub>Miller</sub> = 500 − 400 = 100. Con 20 € (4 %): 4 € en acciones y 16 € en deuda de Miller. r<sub>A</sub> = 100/500 = 20 % y r<sub>E</sub> = 60/100 = 60 % = 20 + 4·(20 − 10). Con t = 30 %: AF = 0,3·40 = 12 € y VA = 0,3·400 = 120 €.</div>
   <h3>Teorías (test)</h3>
@@ -280,22 +554,21 @@
   <div class="ojo"><b>Juegos del accionista</b> (empresa cerca de la insolvencia): elegir proyectos muy arriesgados aunque su VAN sea negativo (el riesgo lo pagan los acreedores), no aportar capital a proyectos buenos y «coger el dinero y correr» (repartir dividendos).</div>
  </section>
 
- <!-- 9 -->
- <section class="t" id="t9">
-  <h2><span class="n">9</span>CMPC y los tres pasos</h2>
-  <p class="src">Tema 8 · Ejercicio 10 (parcial 2025, modelo 3)</p>
+ <section class="t" id="s21">
+  <h2><span class="n">21</span>CMPC y los tres pasos</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 8 · Ejercicio 10 (parcial 2025, modelo 3)</p>
   <h3>Cómo reconocerlo</h3>
   <p>Un proyecto (normalmente una perpetuidad) que pide el VAN «incluyendo los efectos de la financiación», a veces en varios escenarios.</p>
   <h3>Pasos</h3>
   <ol class="steps">
    <li><b>Coste medio ponderado después de impuestos</b>:
-    <div class="f"><span class="id">F21</span> CMPC = (D/V)·r<sub>D</sub>·(1 − t) + (E/V)·r<sub>E</sub></div>
-    VAN = −I + FNC/CMPC <span class="ref">(F16)</span>, con el flujo <b>sin intereses</b>.</li>
+    <div class="f"><span class="id">F38</span> CMPC = (D/V)·r<sub>D</sub>·(1 − t) + (E/V)·r<sub>E</sub></div>
+    VAN = −I + FNC/CMPC <span class="ref">(F4)</span>, con el flujo <b>sin intereses</b>.</li>
    <li><b>Elige el escenario</b>:
     <div class="scroll"><table>
      <tr><th>Escenario</th><th>Qué haces</th></tr>
      <tr><td>Mismo riesgo económico y misma estructura</td><td>CMPC de la empresa tal cual.</td></tr>
-     <tr><td>Mismo riesgo económico, otra estructura</td><td><b>Tres pasos:</b> (1) r<sub>A</sub> con los datos de la empresa <span class="ref">(F11)</span>; (2) nueva r<sub>E</sub> con la nueva D/E <span class="ref">(F13)</span>; (3) nuevo CMPC con los nuevos pesos <span class="ref">(F21)</span>.</td></tr>
+     <tr><td>Mismo riesgo económico, otra estructura</td><td><b>Tres pasos:</b> (1) r<sub>A</sub> con los datos de la empresa <span class="ref">(F31)</span>; (2) nueva r<sub>E</sub> con la nueva D/E <span class="ref">(F33)</span>; (3) nuevo CMPC con los nuevos pesos <span class="ref">(F38)</span>.</td></tr>
      <tr><td>Otro sector</td><td>Igual, pero el paso (1) se hace con D/V, r<sub>D</sub> y r<sub>E</sub> <b>del sector</b>, y los pasos (2) y (3) con la estructura del proyecto.</td></tr>
     </table></div></li>
   </ol>
@@ -307,77 +580,52 @@
   </ul></div>
  </section>
 
- <!-- 10 -->
- <section class="t" id="t10">
-  <h2><span class="n">10</span>Valor económico y valor financiero</h2>
-  <p class="src">Tema 8 · Ejercicio 11 (2.º parcial, diciembre de 2024)</p>
+ <section class="t" id="s22">
+  <h2><span class="n">22</span>Valor económico y valor financiero</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 8 · Ejercicio 11 (2.º parcial, diciembre de 2024)</p>
   <h3>Pasos</h3>
   <ol class="steps">
-   <li>CMPC con <b>pesos de mercado</b> <span class="ref">(F21)</span>.</li>
+   <li>CMPC con <b>pesos de mercado</b> <span class="ref">(F38)</span>.</li>
    <li>Despeja el flujo a partir del VAN al CMPC: FNC = (VAN + I)·CMPC. Antes de impuestos: FNC/(1 − t).</li>
-   <li><b>VAN del caso base</b> (sin financiación): r<sub>A</sub> con F11 y VAN = −I + FNC/r<sub>A</sub>.</li>
+   <li><b>VAN del caso base</b> (sin financiación): r<sub>A</sub> con F31 y VAN = −I + FNC/r<sub>A</sub>.</li>
    <li><b>Valor financiero</b> = VAN al CMPC − VAN base: es el VA de los ahorros fiscales con deuda reequilibrada, descontados a r<sub>A</sub>. Parte económica = VAN base/VAN al CMPC.</li>
    <li><b>Valor de las acciones del proyecto</b> = fondos propios aportados + VAN. El VAN es para los accionistas.</li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 11).</b> CMPC = 0,2·9·0,7 + 0,8·14 = 12,46 %. FNC = 16,854·0,1246 = 2,10 (3,00 antes de impuestos). r<sub>A</sub> = 13 % y VAN base = −15 + 2,1/0,13 = 1,154. Valor financiero = 1,854 − 1,154 = 0,700 (62 % económico). Acciones = 12 + 1,854 = 13,854.</div>
  </section>
 
- <!-- 11 -->
- <section class="t" id="t11">
-  <h2><span class="n">11</span>Flujos de caja de un proyecto completo</h2>
-  <p class="src">Temas 6 y 8 · Ejercicios 13 (Galatino) y 12</p>
-  <h3>Datos que sacas del texto</h3>
-  <p>Inversión en inmovilizado, vida y valor residual contable (para la amortización), FM inicial o activo y pasivo corriente de cada año, ingresos y gastos, gastos de puesta en marcha, precio de venta final, t y la financiación (préstamo, fondos propios, r<sub>E</sub>).</p>
-  <h3>Pasos</h3>
-  <ol class="steps">
-   <li><b>Inversión inicial</b>: C<sub>0</sub> = inmovilizado + FM inicial + gastos de puesta en marcha·(1 − t). Esos gastos son deducibles, por eso van netos de impuestos.</li>
-   <li><b>Amortización</b> lineal:
-    <div class="f"><span class="id">F22</span> CAF = (coste − valor residual contable)/vida contable</div></li>
-   <li><b>Flujo de cada año</b>. La amortización no es un pago, pero ahorra impuestos (CAF·t). FM<sub>t</sub> = AC<sub>t</sub> − PC<sub>t</sub>. Si el FM aumenta, se resta; si disminuye, se suma.
-    <div class="f"><span class="id">F23</span> FNC<sub>t</sub> = (Ingresos − Gastos)·(1 − t) + CAF·t − ΔFM<sub>t</sub></div></li>
-   <li><b>Valor residual</b> en el último año. Valor contable = coste − años·CAF. Al FM recuperado súmale t·pérdida si se recupera por menos de su valor contable.
-    <div class="f"><span class="id">F24</span> VR = Precio de venta − t·(Precio de venta − Valor contable)</div></li>
-   <li><b>Tasa</b>: CMPC <span class="ref">(F21)</span> con D = préstamo y V = C<sub>0</sub> (o r<sub>A</sub> para el caso base del VAA). VAN con F17.</li>
-  </ol>
-  <div class="ej"><b>Ejemplo (ej. 13).</b> C<sub>0</sub> = 160.500 + 50.000 + 8.000·0,75 = 216.500. CAF = (160.500 − 3.000)/7 = 22.500. Explotación 2024: 47.250·0,75 + 22.500·0,25 = 41.062,5. FM pasa de 50.000 a 6.500, se liberan 43.500 y FNC = 84.562,5. VR = 59.000 − 0,25·(59.000 − 48.000) = 56.250. FM recuperado: 8.000 + 0,25·2.000 = 8.500. D/V = 80.250/216.500 = 37,07 %, CMPC = 8,78 % y VAN = 73.282,26.</div>
-  <div class="ojo"><b>Ojo:</b> en el flujo <b>no</b> se restan los intereses ni los dividendos (pregunta típica). La financiación va en el CMPC o en el VAA.</div>
- </section>
-
- <!-- 12 -->
- <section class="t" id="t12">
-  <h2><span class="n">12</span>VAA (valor actual ajustado)</h2>
-  <p class="src">Tema 8 · Ejercicio 12 (problema 60) y préstamo subvencionado</p>
+ <section class="t" id="s23">
+  <h2><span class="n">23</span>VAA (valor actual ajustado)</h2>
+  <p class="src"><span class="cae">Ha caído alguna vez</span> Tema 8 · Ejercicio 12 (problema 60) y préstamo subvencionado</p>
   <h3>Cómo reconocerlo</h3>
   <p>Te dan un préstamo concreto (importe, tipo, años, francés o americano) y «el coste del capital si se financiara solo con fondos propios» (r<sub>A</sub>).</p>
   <h3>Pasos</h3>
   <ol class="steps">
-   <li><b>VAN del caso base</b>: flujos sin intereses <span class="ref">(F23)</span> descontados a r<sub>A</sub>. Si el flujo es igual todos los años, usa la renta:
-    <div class="f"><span class="id">F25</span> a(n; r) = [1 − (1 + r)<sup>−n</sup>]/r <span class="nm">(VA de n pagos de 1 €)</span></div></li>
+   <li><b>VAN del caso base</b>: flujos sin intereses <span class="ref">(F15)</span> descontados a r<sub>A</sub>. Si el flujo es igual todos los años, usa la renta <span class="ref">(F8)</span>.</li>
    <li><b>Cuadro del préstamo.</b> En el francés la cuota es constante; los intereses de cada año = saldo pendiente·i, y lo que sobra de la cuota amortiza deuda. En el americano, los intereses son D·i todos los años y se devuelve D al final.
-    <div class="f"><span class="id">F26</span> Cuota francés: a = D·i/[1 − (1 + i)<sup>−n</sup>] = D/a(n; i)</div></li>
-   <li><b>Ahorros fiscales</b> de cada año: t·intereses <span class="ref">(F20)</span>. Descuéntalos:
+    <div class="f"><span class="id">F39</span> Cuota francés: a = D·i/[1 − (1 + i)<sup>−n</sup>] = D/a(n; i)</div></li>
+   <li><b>Ahorros fiscales</b> de cada año: t·intereses <span class="ref">(F37)</span>. Descuéntalos:
     <ul><li><b>Deuda fija</b> (cuadro de amortización, importe conocido): a <b>r<sub>D</sub></b>.</li>
     <li><b>Deuda reequilibrada</b> (D/V constante, «mantendrá un ratio del X %»): a <b>r<sub>A</sub></b>. El VA sale menor.</li></ul></li>
    <li><b>Suma y decide</b>: VAA ≥ 0, se acepta.
-    <div class="f"><span class="id">F27</span> VAA = VAN base + VA(ahorros fiscales) + VA(subvenciones) − costes de emisión</div></li>
+    <div class="f"><span class="id">F40</span> VAA = VAN base + VA(ahorros fiscales) + VA(subvenciones) − costes de emisión</div></li>
    <li><b>Ingresos mínimos</b>: VAA = 0. Cada euro de ingresos extra deja (1 − t) durante n años: ΔI·(1 − t)·a(n; r<sub>A</sub>) = −VAA.</li>
    <li><b>Préstamo subvencionado</b>: su VAN es lo que recibes menos lo que pagas (intereses después de impuestos y devolución), descontado al tipo <b>de mercado</b> después de impuestos, r* = r<sub>D mercado</sub>·(1 − t).
-    <div class="f"><span class="id">F28</span> VAN préstamo = Importe − Σ intereses·(1 − t)/(1 + r*)<sup>t</sup> − Devolución/(1 + r*)<sup>n</sup></div></li>
+    <div class="f"><span class="id">F41</span> VAN préstamo = Importe − Σ intereses·(1 − t)/(1 + r*)<sup>t</sup> − Devolución/(1 + r*)<sup>n</sup></div></li>
   </ol>
   <div class="ej"><b>Ejemplo (ej. 12).</b> Flujo = (30.000 − 15.000)·0,65 + 18.000·0,35 = 16.050. VAN base = −92.000 + 16.050·3,6048 + 2.000/1,12<sup>5</sup> = −33.008,49. Préstamo de 27.000 al 7 % en 5 años: cuota = 1.890/0,287014 = 6.585,05; intereses 1.890; 1.561,35… VA(AF) a r<sub>D</sub> = 1.771,18 y VAA = −31.237,31 (se rechaza). Ingresos mínimos = 30.000 + 31.237,31/(0,65·3,6048) = 43.331,59.<br><b>Subvencionado:</b> 100.000 al 5 % con el mercado al 13 % y t = 35 %: r* = 8,45 % y VAN = 100.000 − 3.250·a(4; 8,45 %) − 103.250/1,0845<sup>5</sup> = 20.518.</div>
   <div class="ojo"><b>Ojo / teoría que cae:</b> con deuda fija el VA de los ahorros fiscales es <b>mayor</b> que con reequilibrada, porque r<sub>D</sub> &lt; r<sub>A</sub>. El VAN al CMPC coincide con el VAA de deuda <b>reequilibrada</b>.</div>
  </section>
 
- <!-- checklist -->
- <section class="t" id="t13">
+ <section class="t" id="fin">
   <h2><span class="n">✓</span>Checklist en el examen</h2>
   <ol class="steps">
    <li>Subraya los datos y escríbelos con su símbolo (diccionario de la sección 0).</li>
    <li>Identifica el tipo de ejercicio y escribe la fórmula <b>antes</b> de poner números: puntúa aunque te equivoques al operar.</li>
    <li>Revisa las unidades (% o decimales), que los pesos sumen 1 y que uses valores de mercado.</li>
-   <li>Flujos sin intereses. ¿Fija o reequilibrada? ¿r<sub>D</sub> o r<sub>A</sub>?</li>
+   <li>Flujos sin intereses, amortización con la vida fiscal y FM por variaciones. ¿Deuda fija o reequilibrada? ¿r<sub>D</sub> o r<sub>A</sub>?</li>
    <li>Termina con una frase: acepto o rechazo, infra o sobrevalorado, qué cartera elegirías.</li>
-   <li>Test: −0,25 por fallo. Si dudas entre más de dos opciones, déjala en blanco.</li>
+   <li>Test: cada fallo resta un cuarto de acierto. Si puedes descartar al menos una opción, contesta.</li>
   </ol>
  </section>
  <p><a href="index.html">← Volver a la guía interactiva</a></p>

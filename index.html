@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía de Dirección Financiera</title>
-<meta name="claude:search" content="Guía interactiva para estudiar el segundo parcial de Dirección Financiera: riesgo y CAPM, coste de capital, Modigliani-Miller, CMPC y valor actual ajustado. Incluye teoría por temas, ejercicios completos guiados con la teoría de cada apartado, formulario para memorizar, calculadoras, ejercicios con números aleatorios corregidos paso a paso, banco de test con penalización, verdadero o falso y flashcards. Fondo color yeso con acentos terracota, al estilo de una app de estudio o un cuaderno de repaso.">
+<meta name="claude:search" content="Guía interactiva para estudiar el examen final de Dirección Financiera: valoración de acciones y bonos, flujos de caja y VAN, riesgo y CAPM, coste de capital, Modigliani-Miller, CMPC y valor actual ajustado. Incluye teoría por temas, ejercicios completos guiados con la teoría de cada apartado, formulario para memorizar, calculadoras, ejercicios con números aleatorios corregidos paso a paso, banco de test con penalización, verdadero o falso y flashcards. Fondo color yeso con acentos terracota, al estilo de una app de estudio o un cuaderno de repaso.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#52231a">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -15,7 +15,7 @@
 <header class="top">
  <div class="wrap">
   <div class="bar1">
-   <div class="brand"><a class="volver" href="../guias/">← Guías de estudio</a>Dirección Financiera · <b>2.º parcial</b></div>
+   <div class="brand"><a class="volver" href="../guias/">← Guías de estudio</a>Dirección Financiera · <b>Examen final</b></div>
    <div class="mini"><span>Teoría <strong id="mTeo">0 %</strong></span><span>Test <strong id="mTest">–</strong></span><span id="mDays"></span></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Secciones">
@@ -30,11 +30,11 @@
  <div class="hero" style="margin-top:-28px">
   <div class="wrap heroGrid">
    <div>
-    <h1>Segundo parcial: temas 5 a 8</h1>
-    <p class="lead">Teoría completa de las diapositivas oficiales, test con la penalización real, ejercicios que se corrigen solos y calculadoras para comprobar tus problemas.</p>
+    <h1>Examen final: temas 1 a 8</h1>
+    <p class="lead">Todos los tipos de ejercicio de la asignatura, resueltos con su teoría, y un resumen final para leer antes de entrar. De los temas 5 a 8 tienes además teoría completa, test y calculadoras.</p>
     <div class="count" id="cd"><span class="n" id="cdN">–</span><span class="u" id="cdU">días para el examen</span></div>
-    <p class="small" style="color:#ecd6c9">Martes 15 de diciembre de 2026, según repasaYA. Confírmalo con el profesor.</p>
-    <div class="row" style="margin-top:16px"><a class="btn" id="goNext" href="#tema5">Seguir estudiando</a><a class="btn ghost" href="#test" data-mode="sim">Hacer un simulacro de test</a><a class="btn ghost" href="resumen.html">Resumen final para leer antes del examen</a></div>
+    <p class="small" style="color:#ecd6c9"><label for="exDate">Fecha de tu examen: </label><input type="date" id="exDate" class="fecha"></p>
+    <div class="row" style="margin-top:16px"><a class="btn" href="#ejercicios">Hacer ejercicios</a><a class="btn ghost" id="goNext" href="#tema5">Seguir estudiando</a><a class="btn ghost" href="#test" data-mode="sim">Hacer un simulacro de test</a><a class="btn ghost" href="resumen.html">Resumen final</a></div>
    </div>
    <div class="board" id="board" aria-label="Tu progreso por tema"></div>
   </div>
@@ -43,16 +43,16 @@
   <div class="g2">
    <div class="card">
     <h3>Cómo es el examen</h3>
-    <p class="muted small">Deducido del primer parcial (10 de noviembre de 2026).</p>
+    <p class="muted small">Deducido de los exámenes ordinarios de otros años. Confirma el formato con el profesor.</p>
     <div class="tbl"><table class="stack"><thead><tr><th>Parte</th><th>Formato</th><th>Qué suele caer</th></tr></thead><tbody>
-     <tr><td>Test · 5 puntos</td><td>5 preguntas de 1 punto; cada fallo resta 0,25</td><td>«Indique la falsa / la correcta» con opciones casi iguales: cambia una palabra (mayor/menor, fija/reequilibrada, D/E o D/V)</td></tr>
-     <tr><td>Práctico · 5 puntos</td><td>Un caso con varios apartados</td><td>Lo más probable: proyecto con financiación por VAA o CMPC (problemas 59–65). Alternativa: carteras y CAPM (29, 34, 42, 47)</td></tr>
+     <tr><td>Test</td><td>Preguntas de 4 opciones; cada fallo resta un cuarto de acierto</td><td>«Indique la falsa / la correcta» con opciones casi iguales: cambia una palabra (mayor/menor, fija/reequilibrada, D/E o D/V)</td></tr>
+     <tr><td>Práctico</td><td>Tres problemas en las ordinarias de 2023-24 y de 2025</td><td>Uno de proyecto (flujos y VAN), uno de carteras o CAPM y uno de valoración de acciones</td></tr>
     </tbody></table></div>
-    <p>El práctico encadena temas: flujos del tema 4, tasa de los temas 5 y 6 (CAPM, Gordon, desapalancar) y VAA o CMPC del tema 8.</p>
+    <p>La lista de lo que ha caído en cada examen está en el <a href="resumen.html#cae">resumen final</a>. En los ejercicios, la estrella ★ marca los tipos que más se repiten.</p>
    </div>
    <div class="card">
-    <h3>Plan hasta el martes</h3>
-    <p class="muted small">Marca cada bloque al terminarlo; se guarda en este navegador.</p>
+    <h3>Orden recomendado</h3>
+    <p class="muted small">Primero lo que más cae. Marca cada bloque al terminarlo; se guarda en este navegador.</p>
     <div id="plan"></div>
    </div>
   </div>
@@ -457,15 +457,15 @@
 <!-- ================= EJERCICIOS COMPLETOS ================= -->
 <section class="page" id="p-ejercicios"><div class="wrap">
  <div class="pagehead"><h2>Ejercicios completos con teoría</h2><div class="k"><small id="exProg">0 apartados resueltos</small><div class="meter"><i id="exBar"></i></div></div></div>
- <p class="lead">Un ejercicio largo por cada tipo, sacado de tu relación de problemas y de exámenes reales. Cada apartado trae la teoría que necesitas y entre apartados hay preguntas de teoría como las del test: repasas los dos a la vez.</p>
- <div class="chips" id="exNav" style="margin:12px 0"></div>
+ <p class="lead">Un ejercicio largo por cada tipo de toda la asignatura, sacado de tu relación de problemas y de exámenes reales. Cada apartado trae la teoría que necesitas y entre apartados hay preguntas como las del test. La estrella ★ marca los tipos que más han caído.</p>
+ <div id="exNav" style="margin:12px 0"></div>
  <div id="exBox"></div>
 </div></section>
 
 <!-- ================= FORMULARIO ================= -->
 <section class="page" id="p-formulario"><div class="wrap">
  <div class="pagehead"><h2>Formulario</h2></div>
- <p class="lead">Todas las fórmulas de los temas 5 a 8 y de los flujos. Activa «Modo memorizar» para ocultarlas y pulsa cada una para comprobar si la sabías.</p>
+ <p class="lead">Todas las fórmulas de los temas 5 a 8 y de los flujos. Las de los temas 1 a 4 están en el <a href="resumen.html">resumen final</a>. Activa «Modo memorizar» para ocultarlas y pulsa cada una para comprobar si la sabías.</p>
  <div class="row" style="margin:12px 0"><button class="chip" id="memo" aria-pressed="false">Modo memorizar</button><div class="chips" id="formF"></div></div>
  <div id="formList" class="grid"></div>
 </div></section>
@@ -535,8 +535,8 @@
  </div>
  <div class="card" style="margin-top:16px"><h3>Fuentes</h3><ul>
   <li>Diapositivas oficiales de los temas 5, 6, 7 y 8 (Departamento de Economía Financiera y Contabilidad) y soluciones de clase de los problemas 26, 27, 32, 34, 35 y 48.</li>
-  <li><a href="https://repasaya.juliancarrion.dev/ade/5/c1/direccion-financiera/">repasaYA, Dirección Financiera</a>: apuntes del segundo parcial, relación de problemas 26–65 resuelta.</li>
-  <li><a href="https://elblogdeismael.github.io/doble-grado/quinto/">El blog de Ismael, quinto curso</a>: problemas tipo del parcial 2 con exámenes reales.</li>
+  <li><a href="https://repasaya.juliancarrion.dev/ade/5/c1/direccion-financiera/">repasaYA, Dirección Financiera</a>: apuntes, relación de problemas 1–65 resuelta y exámenes oficiales resueltos.</li>
+  <li><a href="https://elblogdeismael.github.io/doble-grado/quinto/">El blog de Ismael, quinto curso</a>: problemas tipo de los dos parciales y de la ordinaria, con exámenes reales de 2000 a 2026 (Ismael Sallami, CC BY-NC-ND 4.0).</li>
   <li>Las preguntas de test, verdadero/falso y flashcards de esta guía están redactadas a partir de ese material.</li>
  </ul></div>
 </div></section>
@@ -546,6 +546,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="data.js"></script>
 <script src="casos.js"></script>
+<script src="casos1.js"></script>
 <script src="explicaciones.js"></script>
 <script src="app.js"></script>
 </body>
