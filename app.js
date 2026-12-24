@@ -64,7 +64,7 @@ function countdown() {
   if (days > 1) { n.textContent = days; u.textContent = "días para el examen"; m.innerHTML = "Examen en <strong>" + days + " días</strong>"; }
   else if (days === 1) { n.textContent = "1"; u.textContent = "día para el examen"; m.innerHTML = "Examen <strong>mañana</strong>"; }
   else if (days === 0) { n.textContent = "Hoy"; u.textContent = "es el examen"; m.innerHTML = "<strong>Examen hoy</strong>"; }
-  else { n.textContent = "–"; u.textContent = "el examen ya pasó"; m.textContent = ""; }
+  else { $("#cd").classList.add("hide"); m.textContent = ""; }
 }
 
 /* ---------- refresco general ---------- */
@@ -90,7 +90,7 @@ function refresh() {
     const p = readPct(t), st = testStat(t);
     const tp = st.p === null ? "sin test" : "test " + Math.round(100 * st.p) + " % (" + st.a + ")";
     return '<a class="trow" href="#' + PAGE_OF[t] + '"><span class="t">' + esc(D.temas[t]) + '</span><span class="pct">' + Math.round(100 * p) + ' %</span><span class="meter"><i style="width:' + 100 * p + '%"></i></span><span class="meter okb"><i style="width:' + (st.p === null ? 0 : 100 * st.p) + '%"></i></span><span class="s">' + secsOf(t).filter(x => S.read[x.dataset.id]).length + " de " + secsOf(t).length + " apartados · " + tp + "</span></a>";
-  }).join("") + '<p class="small" style="margin:0;color:#a3c9d6">Barra rosa: teoría estudiada. Barra verde: acierto en test.</p>';
+  }).join("") + '<p class="small" style="margin:0;color:#ecd6c9">Barra clara: teoría estudiada. Barra verde: acierto en test.</p>';
   const next = TEMAS.find(t => readPct(t) < 1);
   $("#goNext").setAttribute("href", "#" + (next ? PAGE_OF[next] : "test"));
   $("#goNext").textContent = next ? "Seguir con " + SHORT[next] : "Hacer test";
@@ -301,7 +301,7 @@ function fcDraw() {
   card.classList.toggle("back", F.back);
   card.innerHTML = F.back
     ? '<span class="side">' + esc(SHORT[c[0]]) + ' · respuesta</span><div style="max-width:60ch">' + esc(c[2]) + "</div>" + (c[3] ? texHTML(c[3]) : "")
-    : '<span class="side">' + esc(SHORT[c[0]]) + '</span><div style="font-family:Space Grotesk,sans-serif;font-size:clamp(24px,3.4vw,34px)">' + esc(c[1]) + '</div><span class="side">Pulsa para ver la respuesta</span>';
+    : '<span class="side">' + esc(SHORT[c[0]]) + '</span><div style="font-weight:560;letter-spacing:-.02em;font-size:clamp(24px,3.4vw,34px)">' + esc(c[1]) + '</div><span class="side">Pulsa para ver la respuesta</span>';
   texIn(card);
 }
 $("#fcF").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { F.t = b.dataset.f; fcBuild(); } });
