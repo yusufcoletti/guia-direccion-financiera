@@ -3,9 +3,9 @@ const D = window.DF;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TEMAS = ["t5","t6","t7","t8","fl"];
-const PAGE_OF = {t5:"tema5",t6:"tema6",t7:"tema7",t8:"tema8",fl:"flujos"};
-const SHORT = {t5:"Tema 5",t6:"Tema 6",t7:"Tema 7",t8:"Tema 8",fl:"Flujos"};
+const TEMAS = ["t1","t2","t3","t4","fl","t5","t6","t7","t8"];
+const PAGE_OF = {t1:"tema1",t2:"tema2",t3:"tema3",t4:"tema4",t5:"tema5",t6:"tema6",t7:"tema7",t8:"tema8",fl:"flujos"};
+const SHORT = {t1:"Tema 1",t2:"Tema 2",t3:"Tema 3",t4:"Tema 4",t5:"Tema 5",t6:"Tema 6",t7:"Tema 7",t8:"Tema 8",fl:"Flujos"};
 
 /* ---------- estado guardado ---------- */
 const KEY = "df2-guia-v1";
@@ -111,6 +111,7 @@ const PLAN = [
  ["g4","CMPC, VAA y Modigliani-Miller (temas 7 y 8): ejercicios 10, 12 y 9"],
  ["g5","Cortos de la primera parte: Fisher (14), bonos (18), VAN y TIR (19), renovación (23) y CAE (24)"],
  ["g6","Si te sobra tiempo: ejercicios 2, 5, 6, 7, 8, 11, 13 y del 25 al 29"],
+ ["g8","Teoría que cae en el test: temas 1 y 3, y los apartados 2.2 y 2.5"],
  ["g7","Dos simulacros de test y lectura del resumen final"]];
 const DAY = [
  ["d1","Calculadora con pilas, y saber hacer potencias negativas como 1,07^−5"],
@@ -140,7 +141,7 @@ $("#tools").innerHTML = [
 let formT = "all";
 function renderForm() {
   $("#formF").innerHTML = [["all","Todas"]].concat(TEMAS.map(t => [t, SHORT[t]])).map(([k, l]) => '<button class="chip" data-k="' + k + '" aria-pressed="' + (formT === k) + '">' + l + "</button>").join("");
-  $("#formList").innerHTML = D.FORM.filter(f => formT === "all" || f[0] === formT).map(f => '<div class="card"><span class="pill">' + SHORT[f[0]] + '</span><h4 style="margin-top:8px">' + esc(f[1]) + "</h4>" + texHTML(f[2]) + "</div>").join("");
+  $("#formList").innerHTML = D.FORM.filter(f => formT === "all" || f[0] === formT).sort((a, b) => TEMAS.indexOf(a[0]) - TEMAS.indexOf(b[0])).map(f => '<div class="card"><span class="pill">' + SHORT[f[0]] + '</span><h4 style="margin-top:8px">' + esc(f[1]) + "</h4>" + texHTML(f[2]) + "</div>").join("");
   texIn($("#formList"));
 }
 $("#formF").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { formT = b.dataset.k; renderForm(); } });
@@ -245,7 +246,7 @@ function renderTest() {
     next();
   } else if (T.mode === "sim") {
     let ids;
-    if (T.tema === "all") { ids = ["t5","t6","t7","t8"].map(t => pick(idxOf(t))); const rest = idxOf("all").filter(i => !ids.includes(i)); ids.push(pick(rest)); ids = shuffle(ids); }
+    if (T.tema === "all") ids = shuffle(["t1","t2","t3","t4","t5","t6","t7","t8"]).slice(0, 5).map(t => pick(t === "t4" ? idxOf("t4").concat(idxOf("fl")) : idxOf(t)));
     else ids = shuffle(idxOf(T.tema)).slice(0, 5);
     box.innerHTML = '<div class="card"><p style="margin:0">5 preguntas de 1 punto. Cada fallo resta 0,25; en blanco, 0. Pulsa una opción para marcarla y otra vez para dejarla en blanco. Corrige al final.</p></div>';
     const cards = ids.map((i, n) => { const c = qCard(i, "sim", n + 1); box.appendChild(c); return c; });
@@ -343,6 +344,18 @@ function plot(svg, cfg) {
   svg._draw = draw;
   if (!svg._ro) { svg._ro = new ResizeObserver(() => svg._draw && svg._draw()); svg._ro.observe(svg); }
   draw();
+}
+
+/* ---------- gráficos de la teoría (temas 2 y 3) ---------- */
+{
+  const inv = Array.from({length:49}, (_, i) => { const I = i * 0.25; return [12 - I, 6.24 * Math.pow(I / 4, 2 / 3)]; });
+  plot($("#chFisher"), {xl:"t = 0 (miles de €)", yl:"t = 1 (miles de €)",
+    lines:[{col:"var(--muted)", pts:[[0, 12.48], [12, 0]]}, {col:"var(--ok)", pts:inv}, {col:"var(--acc)", pts:[[0, 14.56], [14, 0]]}],
+    dots:[{x:14, y:0, l:"K", col:"var(--acc)"}, {x:8, y:6.24, l:"G", col:"var(--ink)"}, {x:12, y:0, l:"D", col:"var(--muted)"}, {x:0, y:14.56, l:"M", col:"var(--acc)"}]});
+  const rs = Array.from({length:41}, (_, i) => i / 200), A = r => -350 + 400 / (1 + r), B = r => -350 + 16 / (1 + r) + 16 / Math.pow(1 + r, 2) + 466 / Math.pow(1 + r, 3);
+  plot($("#chVan"), {xl:"tasa r (%)", yl:"VAN",
+    lines:[{col:"var(--acc)", pts:rs.map(r => [100 * r, A(r)])}, {col:"var(--ok)", pts:rs.map(r => [100 * r, B(r)])}],
+    dots:[{x:12.264, y:A(0.12264), l:"se cruzan: 12,26 %", col:"var(--ink)"}, {x:7, y:A(0.07), l:"A", col:"var(--acc)"}, {x:7, y:B(0.07), l:"B", col:"var(--ok)"}]});
 }
 
 /* ---------- cálculos compartidos ---------- */
@@ -705,7 +718,7 @@ $("#exBox").addEventListener("click", e => {
 });
 
 /* ---------- navegación ---------- */
-const PAGES = ["inicio","tema5","tema6","tema7","tema8","flujos","ejercicios","formulario","calculadoras","practica","test","flashcards","examen"];
+const PAGES = ["inicio","tema1","tema2","tema3","tema4","tema5","tema6","tema7","tema8","flujos","ejercicios","formulario","calculadoras","practica","test","flashcards","examen"];
 function route() {
   let h = location.hash.slice(1);
   if (!PAGES.includes(h)) h = "inicio";

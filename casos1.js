@@ -40,7 +40,7 @@ const tired = (() => { const t0 = -175271.55 * 0.7 + 428000 + 82500; return {des
 
 const NUEVOS = [
 /* =================================================================== */
-{id:"fisher", tema:"t1", cae:"test", titulo:"Fisher: riqueza hoy y mañana", fuente:"Problemas 1, 2 y 3 de la relación · parcial 1 de 2018-19 (app móvil)",
+{id:"fisher", tema:"t2", cae:"test", titulo:"Fisher: riqueza hoy y mañana", fuente:"Problemas 1, 2 y 3 de la relación · parcial 1 de 2018-19 (app móvil)",
  teoria:String.raw`<ul><li><b>El VAN es el aumento de riqueza medido hoy.</b> Medido dentro de un año es VAN·(1 + r).</li><li><b>Separación de Fisher:</b> la empresa invierte hasta maximizar el VAN, sin preguntar a los accionistas si prefieren consumir hoy o mañana. Cada uno ajusta después su consumo prestando o endeudándose en el mercado.</li><li>Para llevar dinero de hoy a mañana multiplicas por (1 + r); para traerlo de mañana a hoy divides por (1 + r).</li></ul><div class="tx">VAN=-C_0+\frac{C_1}{1+r}\qquad \Delta\text{riqueza}_{t=0}=VAN\qquad \Delta\text{riqueza}_{t=1}=VAN\,(1+r)</div>`,
  enunciado:"Un inversor tiene hoy 12.000 €. El tipo de interés del mercado de capitales a un año es del 4 %. Invierte 4.000 € en activos reales y con ello consigue un VAN de 2.000 €, que es el máximo posible. El horizonte es de un año.",
  pasos:[
