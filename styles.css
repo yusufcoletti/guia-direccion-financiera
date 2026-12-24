@@ -146,3 +146,4 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:14px}
 .exgr{margin:14px 0}.exgr h3{font-size:18px;margin:0 0 8px}.chip .top{color:var(--acc2)}.chip[aria-pressed=true] .top{color:inherit}.pill.hot{background:var(--acc2);color:var(--bg)}.fecha{background:#6b3226;color:#fff;border:1px solid #8f4632;border-radius:8px;padding:6px 10px;color-scheme:dark}
 .hero label{color:inherit}
 .sec.done .donebtn{color:var(--bg)}
+.heroGrid{align-items:start}.board{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}.board>h3,.board>p{grid-column:1/-1}
